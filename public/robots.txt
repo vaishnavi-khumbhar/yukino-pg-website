@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /booking/confirmation
+# Add once the domain is known:
+# Sitemap: https://YOUR-DOMAIN/sitemap.xml

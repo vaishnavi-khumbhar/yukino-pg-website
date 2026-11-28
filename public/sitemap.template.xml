@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace YOUR-DOMAIN, then rename to sitemap.xml -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR-DOMAIN/</loc></url>
+  <url><loc>https://YOUR-DOMAIN/about</loc></url>
+  <url><loc>https://YOUR-DOMAIN/rooms</loc></url>
+  <url><loc>https://YOUR-DOMAIN/rooms/single</loc></url>
+  <url><loc>https://YOUR-DOMAIN/rooms/double</loc></url>
+  <url><loc>https://YOUR-DOMAIN/rooms/triple</loc></url>
+  <url><loc>https://YOUR-DOMAIN/rooms/four</loc></url>
+  <url><loc>https://YOUR-DOMAIN/offers</loc></url>
+  <url><loc>https://YOUR-DOMAIN/amenities</loc></url>
+  <url><loc>https://YOUR-DOMAIN/food</loc></url>
+  <url><loc>https://YOUR-DOMAIN/gallery</loc></url>
+  <url><loc>https://YOUR-DOMAIN/location</loc></url>
+  <url><loc>https://YOUR-DOMAIN/water-treatment</loc></url>
+  <url><loc>https://YOUR-DOMAIN/booking</loc></url>
+  <url><loc>https://YOUR-DOMAIN/contact</loc></url>
+  <url><loc>https://YOUR-DOMAIN/faq</loc></url>
+  <url><loc>https://YOUR-DOMAIN/terms</loc></url>
+  <url><loc>https://YOUR-DOMAIN/privacy</loc></url>
+  <url><loc>https://YOUR-DOMAIN/cancellation</loc></url>
+</urlset>

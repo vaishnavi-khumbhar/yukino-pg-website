@@ -1,0 +1,52 @@
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { PageHeader, Photo, CTASection } from "../components/ui/index.jsx";
+import { Rent, RoomGrid, availabilityText } from "../components/rooms/RoomCard.jsx";
+import { useCatalog } from "../hooks/useCatalog.js";
+import { usePageMeta } from "../hooks/usePageMeta.js";
+
+export function Rooms() {
+  usePageMeta("Comfortable PG Rooms in Hinjawadi, Pune", "Single, double, triple and four sharing PG rooms in Hinjawadi Phase 1. Starting from ₹12,000/month.");
+  const catalog = useCatalog();
+  return <><PageHeader title="Comfortable PG rooms in Hinjawadi, Pune">Starting from ₹12,000 a month. Fully furnished, for male and female residents.</PageHeader><div className="wrap section"><RoomGrid catalog={catalog} /></div><CTASection /></>;
+}
+
+function RoomGallery({ room }) {
+  const [active, setActive] = useState(0);
+  const names = [`room-${room.slug}`, `room-${room.slug}-2`, `room-${room.slug}-3`];
+  const labels = [`${room.name} bedroom`, `${room.name} storage`, `${room.name} bathroom`];
+  return (
+    <div>
+      <div className="overflow-hidden rounded-2xl"><Photo src={room.images[active]} name={names[active]} label={labels[active] ?? room.name} eager className="aspect-[4/3] w-full" imgClass="origin-top scale-[1.2]" /></div>
+      <div className="mt-3 grid grid-cols-3 gap-3">{labels.map((l, i) => <button key={l} onClick={() => setActive(i)} aria-pressed={i === active} aria-label={`Show ${l}`} className={`overflow-hidden rounded-lg border-2 ${i === active ? "border-orange" : "border-transparent"}`}><Photo compact src={room.images[i]} name={names[i]} label={l} className="aspect-[4/3] w-full" imgClass="origin-top scale-[1.2]" /></button>)}</div>
+    </div>
+  );
+}
+
+export function RoomDetails() {
+  const { slug } = useParams();
+  const { data, error } = useCatalog();
+  const room = data?.roomTypes.find((r) => r.slug === slug);
+  usePageMeta(room ? `${room.name} PG in Hinjawadi` : "Room details", room?.description);
+  if (error) return <p role="alert" className="wrap section">Room could not load: {error}</p>;
+  if (!data) return <div className="wrap section"><div className="h-96 animate-pulse rounded-2xl bg-mist" /></div>;
+  if (!room) return <div className="wrap section"><h1 className="text-4xl">Room type not found</h1><Link to="/rooms" className="btn btn-navy mt-5">See all rooms</Link></div>;
+  const facts = [["Occupancy", `${room.occupancy} per room`], ["Available beds", availabilityText(room)], ["Accommodation", "Male and female (separate allocation)"], ["Check-in", "Choose your date when booking"]];
+  return (
+    <>
+      <div className="wrap section grid gap-10 lg:grid-cols-2">
+        <RoomGallery key={slug} room={room} />
+        <div>
+          <h1 className="text-4xl md:text-5xl">{room.name}</h1>
+          <p className="mt-4 leading-relaxed">{room.description}</p>
+          <div className="mt-6"><Rent room={room} /></div>
+          <dl className="mt-6">{facts.map(([k, v]) => <div key={k} className="flex justify-between gap-4 border-b border-navy/10 py-3 text-sm"><dt>{k}</dt><dd className="text-right font-medium">{v}</dd></div>)}</dl>
+          <div className="mt-6 flex flex-wrap gap-3"><Link className="btn btn-primary" to={`/booking?sharing=${room.slug}`}>Book now</Link><Link className="btn btn-line" to={`/contact?sharing=${room.slug}`}>Enquire</Link></div>
+          <h2 className="mt-10 text-2xl">What's included</h2>
+          <ul className="mt-3 grid list-disc gap-1 pl-5 text-sm sm:grid-cols-2">{room.amenities.map((a) => <li key={a}>{a}</li>)}</ul>
+        </div>
+      </div>
+      <CTASection />
+    </>
+  );
+}
