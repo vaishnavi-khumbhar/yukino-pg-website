@@ -21,7 +21,7 @@ export default function RoomCard({ room }) {
       <div className="overflow-hidden"><Photo src={room.images[0]} name={`room-${room.slug}`} label={`${room.name} room`} className="aspect-[4/3] w-full" imgClass="origin-top scale-[1.2] transition duration-500 group-hover:scale-[1.28]" /></div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="text-2xl">{room.name}</h3>
-        <p className="mt-1 text-sm opacity-70">{room.occupancy} {room.occupancy > 1 ? "residents" : "resident"} per room. Availability: {availabilityText(room).toLowerCase()}</p>
+        <p className="mt-1 text-sm opacity-70">Sharing option available in every flat. Availability: {availabilityText(room).toLowerCase()}</p>
         <p className="mt-3 line-clamp-3 text-sm leading-relaxed">{room.description}</p>
         <p className="mt-3 text-xs opacity-70">{room.amenities.slice(0, 4).join(", ")} and more</p>
         <div className="mt-auto pt-5"><Rent room={room} />

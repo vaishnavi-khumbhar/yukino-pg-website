@@ -50,7 +50,7 @@ export function RoomDetails() {
   if (error) return <p role="alert" className="wrap section">Room could not load: {error}</p>;
   if (!data) return <div className="wrap section"><div className="h-96 animate-pulse rounded-2xl bg-mist" /></div>;
   if (!room) return <div className="wrap section"><h1 className="text-4xl">Room type not found</h1><Link to="/rooms" className="btn btn-navy mt-5">See all rooms</Link></div>;
-  const facts = [["Occupancy", `${room.occupancy} per room`], ["Available beds", availabilityText(room)], ["Accommodation", "Male and female (separate allocation)"], ["Check-in", "Choose your date when booking"]];
+  const facts = [["Sharing", "Option available in every flat"], ["Available beds", availabilityText(room)], ["Accommodation", "Male and female (separate allocation)"], ["Check-in", "Choose your date when booking"]];
   return (
     <>
       <div className="wrap section grid gap-10 lg:grid-cols-2">
