@@ -7,7 +7,7 @@ import { OfferCard, OfferTerms } from "../components/offers/index.jsx";
 import { AmenityGrid, GalleryGrid, MealList, WaterPoints, NearbyList } from "../components/home/Blocks.jsx";
 import { useCatalog } from "../hooks/useCatalog.js";
 import { usePageMeta } from "../hooks/usePageMeta.js";
-import { STARTING_RENT, about, faqs, values } from "../data/content.js";
+import { STARTING_RENT, about, amenities, faqs, featuredAmenities, values } from "../data/content.js";
 import { formatINR } from "../utils/pricing.js";
 
 const why = ["36 fully furnished 1BHK flats", "144 beds", "Male and female accommodation", "Food available", "AC rooms", "High-speed Wi-Fi", "Housekeeping", "24/7 CCTV surveillance", "Power backup", "Parking", "Owned property"];
@@ -33,7 +33,8 @@ export default function Home() {
 
       <section className="section bg-mist"><div className="wrap">
         <SectionHeading title="Everything you need. All in one place." />
-        <AmenityGrid />
+        <AmenityGrid items={amenities.filter((a) => featuredAmenities.includes(a[0]))} />
+        <More to="/amenities">See all amenities</More>
       </div></section>
 
       <section className="section"><div className="wrap grid gap-10 lg:grid-cols-2">

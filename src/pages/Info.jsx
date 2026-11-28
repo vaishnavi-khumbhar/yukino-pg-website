@@ -2,12 +2,13 @@ import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Dumbbell, DoorOpen, Laptop, Sofa, Utensils } from "lucide-react";
 import { CTASection, FAQAccordion, PageHeader, Photo } from "../components/ui/index.jsx";
 import { AmenityGrid, GalleryGrid, MealList, NearbyList } from "../components/home/Blocks.jsx";
 import { OfferCard, OfferTerms, PricingCalculator } from "../components/offers/index.jsx";
 import { useCatalog } from "../hooks/useCatalog.js";
 import { usePageMeta } from "../hooks/usePageMeta.js";
-import { about, faqs, galleryCategories, roomTypes, values } from "../data/content.js";
+import { about, amenities, amenityGroups, faqs, galleryCategories, roomTypes, values } from "../data/content.js";
 import { site } from "../config/site.js";
 import { submitEnquiry } from "../services/api.js";
 import { enquirySchema } from "../utils/validation.js";
@@ -39,7 +40,38 @@ export function Offers() {
   );
 }
 
-export const Amenities = () => <Page title="Amenities" intro="Everything you need, all in one place."><AmenityGrid /></Page>;
+const spaces = [
+  ["rooftop-dining", "rooftop dining hall with scenic view and cafe-style seating", Utensils, "Rooftop dining hall. Cafe-style seating, not just tables and chairs.", "h-60 md:h-72"],
+  ["rooftop-gym", "rooftop gym", Dumbbell, "Rooftop gym", "h-60 md:h-72"],
+  ["working-space", "designated working space", Laptop, "Designated working space", "aspect-[4/3]"],
+  ["flat-hall", "hall inside the flat", Sofa, "Hall in every flat", "aspect-[4/3]"],
+  ["flat-balcony", "glass-view balcony", DoorOpen, "Glass-view balcony", "aspect-[4/3]"],
+];
+
+export const Amenities = () => (
+  <Page title="Amenities" intro="Your own washing machine, refrigerator, hall and balcony in every flat. A rooftop gym, a rooftop dining hall and a place to work in the building.">
+    {amenityGroups.map(([group, title, text], i) => {
+      const items = amenities.filter((a) => a[3] === group);
+      return (
+        <section key={group} className={i ? "mt-16" : ""} aria-labelledby={`am-${group}`}>
+          <div data-reveal="up" className="max-w-2xl"><h2 id={`am-${group}`} className="text-3xl md:text-4xl">{title}</h2><span aria-hidden="true" className="rule mt-3 block" /><p className="mt-3 opacity-80">{text}</p></div>
+          <AmenityGrid items={items} cols={items.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-2"} />
+        </section>
+      );
+    })}
+    <section className="mt-20" aria-labelledby="am-spaces">
+      <div data-reveal="up" className="max-w-2xl"><h2 id="am-spaces" className="text-3xl md:text-4xl">Spaces to relax, work and eat</h2><span aria-hidden="true" className="rule mt-3 block" /><p className="mt-3 opacity-80">Photographs are on the way. Placeholders mark each space until then.</p></div>
+      <div className="mt-8 grid gap-4 md:grid-cols-3">
+        {spaces.map(([name, label, Icon, caption, cls], i) => (
+          <figure key={name} data-reveal={i % 2 ? "right" : "left"} className={`group relative overflow-hidden rounded-2xl shadow-lg ${i === 0 ? "md:col-span-2" : ""}`}>
+            <Photo name={name} label={label} icon={Icon} compact className={`w-full transition duration-700 group-hover:scale-105 ${cls}`} />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/90 to-transparent p-4 pt-10 font-serif text-lg text-white">{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  </Page>
+);
 
 export const Food = () => (
   <Page title="Food and dining" intro="Breakfast, lunch and dinner, just like ghar ka khana.">

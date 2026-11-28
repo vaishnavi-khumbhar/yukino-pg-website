@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { BedDouble, AirVent, Wifi, Cctv, WashingMachine, Sparkles, Zap, SquareParking, Droplets } from "lucide-react";
+import { Droplets } from "lucide-react";
+import { amenityIcons as icons } from "../ui/amenityIcons.js";
 import { Photo } from "../ui/index.jsx";
 import { amenities, galleryCategories, meals, nearby, water } from "../../data/content.js";
 
-const icons = { bed: BedDouble, ac: AirVent, wifi: Wifi, cctv: Cctv, washer: WashingMachine, clean: Sparkles, power: Zap, parking: SquareParking, water: Droplets };
 
-export function AmenityGrid() {
+export function AmenityGrid({ items = amenities, cols = "lg:grid-cols-3" }) {
   return (
-    <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {amenities.map(([key, title, text]) => {
+    <ul className={`mt-10 grid gap-4 sm:grid-cols-2 ${cols}`}>
+      {items.map(([key, title, text], i) => {
         const Icon = icons[key];
-        return <li key={key} data-reveal="up" style={{ "--d": `${(amenities.findIndex((a) => a[0] === key) % 3) * 110}ms` }}><div className="card lift group flex h-full gap-4 p-5"><span className="icon-box"><Icon aria-hidden="true" /></span>
+        return <li key={key} data-reveal="up" style={{ "--d": `${(i % 3) * 110}ms` }}><div className="card lift group flex h-full gap-4 p-5"><span className="icon-box"><Icon aria-hidden="true" /></span>
           <div><h3 className="text-lg">{title}</h3><p className="mt-1 text-sm opacity-75">{text}</p></div></div></li>;
       })}
     </ul>

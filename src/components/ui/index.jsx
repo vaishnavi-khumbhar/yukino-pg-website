@@ -26,10 +26,16 @@ const types = ["jpg", "jpeg", "png", "webp", "jfif", "avif"];
  * Shows public/images/<name>.(jpg|jpeg|png|webp) when that file exists (or `src` from the database),
  * otherwise a labelled illustration. No code change is needed to add a photo.
  */
-export function Photo({ src, name, label, className = "", eager = false, compact = false, imgClass = "" }) {
+export function Photo({ src, name, label, className = "", eager = false, compact = false, imgClass = "", icon: Icon }) {
   const [attempt, setAttempt] = useState(0);
   useEffect(() => { setAttempt(0); }, [name, src]);
   const url = src || (name && attempt < types.length ? `${BASE}images/${name}.${types[attempt]}` : null);
+  if (!url && Icon) return (
+    <div role="img" aria-label={`Placeholder. Photo to come: ${label}`} className={`relative grid place-items-center overflow-hidden bg-gradient-to-br from-navy via-[#14406b] to-navy ${className}`}>
+      <Icon aria-hidden="true" strokeWidth={1.25} className="bob size-1/4 max-h-28 min-h-12 text-white/85" />
+      {!compact && <span className="absolute bottom-2 left-2 rounded bg-black/55 px-2 py-1 text-[11px] text-white">Placeholder · photo coming soon</span>}
+    </div>
+  );
   if (!url) return <Scene label={label} className={className} compact={compact} />;
   return <img key={url} src={url} alt={label} loading={eager ? "eager" : "lazy"} onError={() => setAttempt(src ? types.length : attempt + 1)} className={`object-cover ${className} ${imgClass}`} />;
 }

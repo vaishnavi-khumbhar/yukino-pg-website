@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { AirVent, ArrowRight, BedDouble, Building2, Cctv, Droplets, Sparkles, SquareParking, UserCheck, Users, Utensils, WashingMachine, Wifi, Zap } from "lucide-react";
+import { ArrowRight, BedDouble, Building2, UserCheck, Users, Utensils } from "lucide-react";
 import { HeroScene } from "../ui/Scene.jsx";
 import { AnimatedCounter } from "../ui/index.jsx";
 import { STARTING_RENT, amenities } from "../../data/content.js";
+import { amenityIcons } from "../ui/amenityIcons.js";
 import { formatINR } from "../../utils/pricing.js";
 import { BASE } from "../../config/site.js";
 
@@ -62,10 +63,9 @@ export function HeroSection() {
   );
 }
 
-const icons = [BedDouble, AirVent, Wifi, Cctv, WashingMachine, Sparkles, Zap, SquareParking, Droplets];
 
 export function Marquee() {
-  const items = amenities.map(([, title], i) => [icons[i], title]);
+  const items = amenities.map(([key, title]) => [amenityIcons[key], title]);
   const row = (list, cls) => (
     <div className={`ribbon ${cls}`}>
       <div className="marquee flex w-max" aria-hidden="true">

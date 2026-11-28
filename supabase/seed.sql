@@ -7,7 +7,7 @@ select p.id, v.* from properties p, (values
  ('triple','Triple Sharing',3,3,'Our triple-sharing rooms are designed for residents who prefer a social living experience while enjoying essential modern facilities.'),
  ('four','Four Sharing',4,4,'Our four-sharing rooms are designed for residents looking for comfortable accommodation at an affordable monthly rent.')) v
 where p.slug = 'yukino-hinjawadi';
-insert into amenities (name) values ('Fully furnished room'),('Air conditioning'),('High-speed Wi-Fi'),('CCTV surveillance'),('Housekeeping'),('Power backup'),('Purified drinking water'),('Food facility available'),('Parking facility');
+insert into amenities (name) values ('Fully furnished room'),('Air conditioning'),('High-speed Wi-Fi'),('CCTV surveillance'),('Housekeeping'),('Power backup'),('Purified drinking water'),('Food facility available'),('Parking facility'),('Washing machine in every flat'),('Refrigerator in every flat'),('Hall in every flat to sit and relax'),('Glass-view balcony'),('Lift'),('Rooftop gym'),('Designated working space'),('Rooftop dining hall with scenic view and cafe-style seating');
 insert into room_amenities select t.id, a.id from room_types t cross join amenities a;
 insert into offers (property_id, name, months, discount_percent) select id, '3-Month Stay', 3, 20 from properties union all select id, '6-Month Stay', 6, 30 from properties;
 insert into gallery_categories (name) values ('Rooms'),('Interiors'),('Common Areas'),('Dining'),('Facilities'),('Water Treatment'),('Property');

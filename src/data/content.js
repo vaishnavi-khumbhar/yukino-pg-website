@@ -2,7 +2,12 @@
 // Unknown values are null on purpose. Do not fill them with guesses.
 export const STARTING_RENT = 12000;
 
-const shared = ["Fully furnished room", "Air conditioning", "High-speed Wi-Fi", "CCTV surveillance", "Housekeeping", "Power backup", "Purified drinking water", "Food facility available", "Parking facility"];
+const shared = [
+  "Fully furnished room", "Air conditioning", "High-speed Wi-Fi", "CCTV surveillance", "Housekeeping", "Power backup", "Purified drinking water", "Food facility available", "Parking facility",
+  // Client requirements: flat features and building facilities.
+  "Washing machine in every flat", "Refrigerator in every flat", "Hall in every flat to sit and relax", "Glass-view balcony",
+  "Lift", "Rooftop gym", "Designated working space", "Rooftop dining hall with scenic view and cafe-style seating",
+];
 
 export const roomTypes = [
   { slug: "single", name: "Single Sharing", occupancy: 1, monthlyRent: null,
@@ -27,17 +32,35 @@ export const offerTerms = [
   "Cancellation and early-exit policies apply.",
 ];
 
+// [icon key, title, text, group]. Groups are listed in amenityGroups below.
 export const amenities = [
-  ["bed", "Fully furnished rooms", "Move in with your bags. The furniture is already there."],
-  ["ac", "Air conditioning", "AC rooms for Pune's warmer months."],
-  ["wifi", "High-speed Wi-Fi", "For classes, work calls and evenings off."],
-  ["cctv", "CCTV surveillance", "24/7 CCTV surveillance on the property."],
-  ["washer", "Washing machine", "Laundry without leaving home."],
-  ["clean", "Housekeeping", "Help keeping your living space clean."],
-  ["power", "Power backup", "Backup supply for when the grid goes out."],
-  ["parking", "Parking facility", "Parking available on the property."],
-  ["water", "Purified drinking water", "Treated water for everyday use."],
+  ["bed", "Fully furnished rooms", "Move in with your bags. The furniture is already there.", "flat"],
+  ["ac", "Air conditioning", "AC rooms for Pune's warmer months.", "flat"],
+  ["washer", "Washing machine in every flat", "Every flat has its own washing machine. There is no common laundry facility.", "flat"],
+  ["fridge", "Refrigerator in every flat", "Keep your food and drinks fresh in your own flat.", "flat"],
+  ["hall", "Hall in every flat", "A hall to sit and relax in, apart from your bedrooms.", "flat"],
+  ["balcony", "Glass-view balcony", "Step out onto a balcony with a glass view.", "flat"],
+  ["lift", "Lift", "A lift is available in the building.", "building"],
+  ["gym", "Rooftop gym", "Work out on the rooftop without leaving the building.", "building"],
+  ["work", "Designated working space", "A space set aside for work and study.", "building"],
+  ["dining", "Rooftop dining hall", "Eat in a rooftop dining hall with a scenic view and cafe-style seating. Not a common dining hall with just tables and chairs.", "building"],
+  ["wifi", "High-speed Wi-Fi", "For classes, work calls and evenings off.", "daily"],
+  ["cctv", "CCTV surveillance", "24/7 CCTV surveillance on the property.", "daily"],
+  ["clean", "Housekeeping", "Help keeping your living space clean.", "daily"],
+  ["power", "Power backup", "Backup supply for when the grid goes out.", "daily"],
+  ["parking", "Parking facility", "Parking available on the property.", "daily"],
+  ["water", "Purified drinking water", "Treated water for everyday use.", "daily"],
 ];
+
+export const amenityGroups = [
+  ["flat", "Inside every flat", "Each flat has its own washing machine, refrigerator, hall and balcony."],
+  ["building", "Around the building", "Shared spaces for staying fit, working and eating well."],
+  ["daily", "Everyday comforts", "The basics that keep daily life running smoothly."],
+];
+
+// Shown on the home page. The full list is on the Amenities page.
+export const featuredAmenities = ["bed", "washer", "fridge", "hall", "balcony", "lift", "gym", "work", "dining"];
+
 
 export const meals = [
   { name: "Breakfast", note: "A start to the day before class or work.", timing: null },
@@ -65,6 +88,10 @@ export const faqs = [
   ["What is the starting rent at YUKINO?", "The starting accommodation rent is ₹12,000 per month. Actual pricing depends on the selected sharing option."],
   ["Who can stay at YUKINO?", "YUKINO provides accommodation for male and female students and working professionals."],
   ["Are the rooms fully furnished?", "Yes. YUKINO provides fully furnished accommodation along with facilities such as AC, Wi-Fi, housekeeping, CCTV surveillance and power backup."],
+  ["What is inside each flat?", "Every flat has its own washing machine, a refrigerator, a hall where you can sit and relax apart from the bedrooms, and a glass-view balcony."],
+  ["Is there a common laundry facility?", "No. Every flat has its own washing machine, so there is no common laundry facility."],
+  ["Is there a lift?", "Yes. A lift is available in the building."],
+  ["What facilities does the building have?", "YUKINO has a rooftop gym, a rooftop dining hall with a scenic view and cafe-style seating, and a designated working space. The dining hall is not a common hall with just tables and chairs."],
   ["Is food available at YUKINO?", "Yes. YUKINO provides food facilities including breakfast, lunch and dinner."],
   ["Can I check bed availability before booking?", "Yes. Customers can select accommodation, sharing type and check-in date to check available beds."],
   ["What discounts are available for long-term stays?", "The 3-month plan offers 20% off, while the 6-month plan offers 30% off on accommodation rent, subject to applicable terms."],
