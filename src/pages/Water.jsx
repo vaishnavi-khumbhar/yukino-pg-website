@@ -107,8 +107,8 @@ function Showcase() {
           <p className="mt-4 leading-relaxed opacity-80">Photographs of the plant are on the way. Labelled illustrations hold the places until then.</p>
         </div>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
-          <div data-reveal="left" className="md:col-span-2"><Photo name="water-plant" label="water treatment plant" className="water-photo aspect-video w-full rounded-2xl shadow-xl" /></div>
-          <div data-reveal="right"><Photo name="water-filter" label="water filtration system" className="water-photo aspect-video w-full rounded-2xl shadow-xl md:aspect-auto md:h-full md:min-h-60" /></div>
+          <div data-reveal="left" className="md:col-span-2"><Photo name="water-plant" label="water treatment plant" className="water-photo aspect-[4/3] w-full md:aspect-video rounded-2xl shadow-xl" /></div>
+          <div data-reveal="right"><Photo name="water-filter" label="water filtration system" className="water-photo aspect-[4/5] w-full rounded-2xl shadow-xl sm:aspect-[4/3] md:aspect-auto md:h-full md:min-h-60" /></div>
         </div>
         <div className="mt-5 grid gap-5 md:grid-cols-2">
           <div data-reveal="up" className="card water-card relative flex h-full gap-4 overflow-hidden p-6">
