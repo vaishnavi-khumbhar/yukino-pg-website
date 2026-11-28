@@ -36,6 +36,8 @@ export const offerTerms = [
 export const amenities = [
   ["bed", "Fully furnished rooms", "Move in with your bags. The furniture is already there.", "flat"],
   ["ac", "Air conditioning", "AC rooms for Pune's warmer months.", "flat"],
+  ["layout", "1 hall and 2 bedrooms", "Every flat has one hall and two bedrooms.", "flat"],
+  ["twobeds", "2 beds in every bedroom", "Each bedroom has only 2 beds.", "flat"],
   ["washer", "Washing machine in every flat", "Every flat has its own washing machine. There is no common laundry facility.", "flat"],
   ["fridge", "Refrigerator in every flat", "Keep your food and drinks fresh in your own flat.", "flat"],
   ["hall", "Hall in every flat", "A hall to sit and relax in, apart from your bedrooms.", "flat"],
@@ -53,13 +55,13 @@ export const amenities = [
 ];
 
 export const amenityGroups = [
-  ["flat", "Inside every flat", "Each flat has its own washing machine, refrigerator, hall and balcony."],
+  ["flat", "Inside every flat", "Each flat has one hall and two bedrooms, with only 2 beds in each bedroom. It also has its own washing machine, refrigerator and balcony."],
   ["building", "Around the building", "Shared spaces for staying fit, working and eating well."],
   ["daily", "Everyday comforts", "The basics that keep daily life running smoothly."],
 ];
 
 // Shown on the home page. The full list is on the Amenities page.
-export const featuredAmenities = ["bed", "washer", "fridge", "hall", "balcony", "lift", "gym", "work", "dining"];
+export const featuredAmenities = ["bed", "layout", "twobeds", "washer", "fridge", "hall", "balcony", "lift", "gym", "work", "dining", "wifi"];
 
 
 export const meals = [
@@ -88,7 +90,8 @@ export const faqs = [
   ["What is the starting rent at YUKINO?", "The starting accommodation rent is ₹12,000 per month. Actual pricing depends on the selected sharing option."],
   ["Who can stay at YUKINO?", "YUKINO provides accommodation for male and female students and working professionals."],
   ["Are the rooms fully furnished?", "Yes. YUKINO provides fully furnished accommodation along with facilities such as AC, Wi-Fi, housekeeping, CCTV surveillance and power backup."],
-  ["What is inside each flat?", "Every flat has its own washing machine, a refrigerator, a hall where you can sit and relax apart from the bedrooms, and a glass-view balcony."],
+  ["How is each flat laid out?", "Every flat has 1 hall and 2 bedrooms. Each bedroom has only 2 beds."],
+  ["What is inside each flat?", "Every flat has 1 hall, 2 bedrooms with only 2 beds in each, its own washing machine, a refrigerator, a hall where you can sit and relax apart from the bedrooms, and a glass-view balcony."],
   ["Is there a common laundry facility?", "No. Every flat has its own washing machine, so there is no common laundry facility."],
   ["Is there a lift?", "Yes. A lift is available in the building."],
   ["What facilities does the building have?", "YUKINO has a rooftop gym, a rooftop dining hall with a scenic view and cafe-style seating, and a designated working space. The dining hall is not a common hall with just tables and chairs."],

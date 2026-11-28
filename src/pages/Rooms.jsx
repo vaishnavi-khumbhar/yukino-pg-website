@@ -1,14 +1,33 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { BedDouble, Sofa } from "lucide-react";
 import { PageHeader, Photo, CTASection } from "../components/ui/index.jsx";
 import { Rent, RoomGrid, availabilityText } from "../components/rooms/RoomCard.jsx";
 import { useCatalog } from "../hooks/useCatalog.js";
 import { usePageMeta } from "../hooks/usePageMeta.js";
 
+const layout = [[Sofa, "1 hall", "To sit and relax, apart from the bedrooms."], [BedDouble, "2 bedrooms", "Every flat has two bedrooms."], [BedDouble, "2 beds in each bedroom", "Each bedroom has only 2 beds."]];
+
+function FlatLayout() {
+  return (
+    <section className="mt-16 rounded-3xl bg-navy p-6 text-white md:p-10" aria-labelledby="flat-layout">
+      <div data-reveal="up" className="max-w-2xl"><h2 id="flat-layout" className="text-3xl md:text-4xl">How every flat is laid out</h2><span aria-hidden="true" className="rule mt-3 block" /></div>
+      <ul className="mt-8 grid gap-4 md:grid-cols-3">
+        {layout.map(([Icon, title, text], i) => (
+          <li key={title} data-reveal="up" style={{ "--d": `${i * 120}ms` }} className="lift flex items-start gap-4 rounded-2xl border border-white/15 bg-white/5 p-5">
+            <span className="stat-icon shrink-0 !size-12"><Icon size={22} aria-hidden="true" /></span>
+            <div><h3 className="text-xl">{title}</h3><p className="mt-1 text-sm text-white/80">{text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export function Rooms() {
   usePageMeta("Comfortable PG Rooms in Hinjawadi, Pune", "Single, double, triple and four sharing PG rooms in Hinjawadi Phase 1. Starting from ₹12,000/month.");
   const catalog = useCatalog();
-  return <><PageHeader title="Comfortable PG rooms in Hinjawadi, Pune">Starting from ₹12,000 a month. Fully furnished, for male and female residents.</PageHeader><div className="wrap section"><RoomGrid catalog={catalog} /></div><CTASection /></>;
+  return <><PageHeader title="Comfortable PG rooms in Hinjawadi, Pune">Starting from ₹12,000 a month. Fully furnished, for male and female residents.</PageHeader><div className="wrap section"><RoomGrid catalog={catalog} /><FlatLayout /></div><CTASection /></>;
 }
 
 function RoomGallery({ room }) {

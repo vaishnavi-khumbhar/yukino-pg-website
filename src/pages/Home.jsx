@@ -10,7 +10,7 @@ import { usePageMeta } from "../hooks/usePageMeta.js";
 import { STARTING_RENT, about, amenities, faqs, featuredAmenities, values } from "../data/content.js";
 import { formatINR } from "../utils/pricing.js";
 
-const why = ["36 fully furnished 1BHK flats", "144 beds", "Male and female accommodation", "Food available", "AC rooms", "High-speed Wi-Fi", "Housekeeping", "24/7 CCTV surveillance", "Power backup", "Parking", "Owned property"];
+const why = ["36 fully furnished flats", "144 beds", "Male and female accommodation", "Food available", "AC rooms", "High-speed Wi-Fi", "Housekeeping", "24/7 CCTV surveillance", "Power backup", "Parking", "Owned property"];
 const More = ({ to, children }) => <Link to={to} className="btn btn-line mt-8">{children}</Link>;
 
 export default function Home() {
