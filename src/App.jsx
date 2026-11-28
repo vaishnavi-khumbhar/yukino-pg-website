@@ -11,6 +11,7 @@ const page = (load, name) => lazy(() => load().then((m) => ({ default: m[name] }
 const info = () => import("./pages/Info.jsx");
 const rooms = () => import("./pages/Rooms.jsx");
 const booking = () => import("./pages/Booking.jsx");
+const water = () => import("./pages/Water.jsx");
 
 const routes = [
   ["/about", page(info, "About")],
@@ -21,7 +22,7 @@ const routes = [
   ["/food", page(info, "Food")],
   ["/gallery", page(info, "Gallery")],
   ["/location", page(info, "Location")],
-  ["/water-treatment", page(info, "Water")],
+  ["/water-treatment", page(water, "Water")],
   ["/booking", page(booking, "Booking")],
   ["/booking/confirmation", page(booking, "Confirmation")],
   ["/contact", page(info, "Contact")],

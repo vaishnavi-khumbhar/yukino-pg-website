@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CTASection, FAQAccordion, PageHeader, Photo } from "../components/ui/index.jsx";
-import { AmenityGrid, GalleryGrid, MealList, NearbyList, WaterPoints } from "../components/home/Blocks.jsx";
+import { AmenityGrid, GalleryGrid, MealList, NearbyList } from "../components/home/Blocks.jsx";
 import { OfferCard, OfferTerms, PricingCalculator } from "../components/offers/index.jsx";
 import { useCatalog } from "../hooks/useCatalog.js";
 import { usePageMeta } from "../hooks/usePageMeta.js";
@@ -64,15 +64,6 @@ const MapBlock = () => site.mapsEmbed
 export const Location = () => (
   <Page title="Location and connectivity" intro="Hinjawadi Phase 1, Pune. Connected to everything that matters.">
     <div className="grid gap-10 lg:grid-cols-2"><div><p className="mb-4">{site.address || "Exact address to be shared soon."}</p><MapBlock /></div><div><h2 className="mb-4 text-2xl">Nearby categories</h2><NearbyList /></div></div>
-  </Page>
-);
-
-export const Water = () => (
-  <Page title="Advanced water treatment at YUKINO" meta="Water treatment and purified water supply at YUKINO, Hinjawadi." intro="Care begins with clean water. Better water, better living.">
-    <p className="max-w-2xl leading-relaxed">Our water treatment facility is designed with a focus on water quality, hygiene and regular monitoring, giving residents greater confidence in one of the most important everyday essentials.</p>
-    <div className="grid gap-10 lg:grid-cols-2"><WaterPoints /><div className="mt-8 grid grid-cols-2 gap-4"><Photo name="water-plant" label="water treatment plant" className="col-span-2 aspect-video rounded-2xl" /><Photo name="water-filter" label="filtration system" className="aspect-square rounded-2xl" /><Photo name="water-management" label="water management" className="aspect-square rounded-2xl" /></div></div>
-    <h2 className="mt-14 text-2xl">Water quality test reports</h2>
-    <p className="card mt-4 p-6 text-sm">No reports have been published yet. Verified reports will appear here once management uploads them.</p>
   </Page>
 );
 

@@ -7,7 +7,7 @@ import logo from "../../assets/logo.png";
 import { site } from "../../config/site.js";
 import { whatsappLink } from "../../utils/whatsapp.js";
 
-const links = [["/", "Home"], ["/about", "About"], ["/rooms", "Rooms"], ["/amenities", "Amenities"], ["/food", "Food"], ["/offers", "Offers"], ["/gallery", "Gallery"], ["/location", "Location"]];
+const links = [["/", "Home"], ["/about", "About"], ["/rooms", "Rooms"], ["/amenities", "Amenities"], ["/water-treatment", "Pure Water"], ["/food", "Food"], ["/offers", "Offers"], ["/gallery", "Gallery"], ["/location", "Location"]];
 
 function TopBar() {
   const wa = whatsappLink();

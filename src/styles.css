@@ -51,7 +51,7 @@
   .btn-primary:hover::after, .btn-navy:hover::after { transform: translateX(120%); transition: transform .7s; }
   .shine::after { animation: shine 4.5s ease-in-out infinite; }
 
-  .logo-card { border-radius: 0 0 .5rem .5rem; margin-bottom: -2rem; }
+  .logo-card { border-radius: 0 0 .75rem .75rem; }
   .navlink { position: relative; padding-block: .35rem; }
   .navlink::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--color-orange); transform: scaleX(0); transition: transform .3s; }
   .navlink:hover::after, .navlink[aria-current="page"]::after { transform: scaleX(1); }
@@ -135,3 +135,22 @@ main { overflow-x: clip; }
 }
 @keyframes pop { from { opacity: 0; scale: .85; translate: 0 30px; } }
 @keyframes flip { to { transform: rotateY(360deg); } }
+
+/* Water page */
+@layer components {
+  .water-hero { background: radial-gradient(ellipse 60% 70% at 78% 30%, rgb(94 200 242 / .28), transparent 70%), linear-gradient(180deg, #0a2037 0%, #0d3558 55%, #11507d 100%); }
+  .bubble { position: absolute; bottom: -30px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; pointer-events: none;
+    border: 1.5px solid rgb(255 255 255 / .55); background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / .55), rgb(255 255 255 / .05));
+    animation: bubble var(--t, 10s) linear var(--d, 0s) infinite; }
+  .wave-a { animation: marquee 16s linear infinite; }
+  .wave-b { animation: marquee 26s linear infinite reverse; }
+  .ripple { position: absolute; inset: 18%; border-radius: 50%; border: 2px solid rgb(159 224 255 / .6); animation: ripple 3.6s ease-out var(--d, 0s) infinite; }
+  .water-card { isolation: isolate; }
+  .water-fill { position: absolute; inset: auto 0 0 0; height: 0; z-index: -1; background: linear-gradient(180deg, rgb(94 200 242 / .16), rgb(42 143 208 / .22)); transition: height .6s cubic-bezier(.2,.8,.2,1); }
+  .water-card:hover .water-fill { height: 100%; }
+  .water-photo { transition: scale .6s, box-shadow .6s; }
+  .water-photo:hover { scale: 1.02; }
+}
+@keyframes bubble { 0% { translate: 0 0; opacity: 0; } 12% { opacity: .9; } 100% { translate: var(--dx, 16px) -640px; opacity: 0; } }
+@keyframes ripple { 0% { scale: .7; opacity: .8; } 100% { scale: 1.5; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bubble, .ripple { display: none; } }
