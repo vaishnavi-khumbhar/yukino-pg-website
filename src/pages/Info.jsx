@@ -2,14 +2,15 @@ import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Dumbbell, DoorOpen, Laptop, Sofa, Utensils } from "lucide-react";
+import { Dumbbell, DoorOpen, Laptop, Sofa, Utensils, MapPin, Phone, Mail, Navigation } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { CTASection, FAQAccordion, PageHeader, Photo } from "../components/ui/index.jsx";
 import { Advantage, AmenityGrid, FoodCommitments, GalleryGrid, MealList, NearbyList } from "../components/home/Blocks.jsx";
 import { OfferCard, OfferTerms, PricingCalculator, RateCard } from "../components/offers/index.jsx";
 import { useCatalog } from "../hooks/useCatalog.js";
 import { usePageMeta } from "../hooks/usePageMeta.js";
-import { STARTING_RENT, about, amenities, amenityGroups, belong, faqs, galleryCategories, roomTypes, values } from "../data/content.js";
-import { formatINR } from "../utils/pricing.js";
+import { AC_NOTE, STARTING_RENT, about, amenities, amenityGroups, belong, faqs, galleryCategories, roomTypes, values } from "../data/content.js";
+import { foodOptions, formatINR } from "../utils/pricing.js";
 import { moreIcons } from "../components/ui/amenityIcons.js";
 import { site, showPhone } from "../config/site.js";
 import { submitEnquiry } from "../services/api.js";
@@ -36,7 +37,7 @@ export const About = () => (
 export function Offers() {
   const { data, error } = useCatalog();
   return (
-    <Page title="Pricing and offers" intro={`AC rooms start from ${formatINR(STARTING_RENT)} a month. Stay 3 or 6 months and pay less.`}>
+    <Page title="Pricing and offers" intro={`AC rooms start from ${formatINR(STARTING_RENT)} a month ${AC_NOTE}. Stay 3 or 6 months and pay less.`}>
       <RateCard />
       {error && <p role="alert" className="mt-10">Offers could not load: {error}</p>}
       {data && <div className="mt-16">
@@ -99,13 +100,33 @@ export function Gallery() {
   );
 }
 
-const MapBlock = () => site.mapsEmbed
-  ? <iframe title="YUKINO on Google Maps" src={site.mapsEmbed} loading="lazy" className="h-96 w-full rounded-2xl border-0" />
-  : <div className="grid h-72 place-items-center rounded-2xl bg-mist p-6 text-center text-sm">Google Maps will appear here once the property link is added.</div>;
+const mapsSearch = () => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address || "YUKINO, Near Wipro Circle, Bodake Wadi, Maan, Hinjawadi, Pune")}`;
+
+function InfoRow({ icon: Icon, children }) {
+  return <li className="flex items-start gap-4"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-orange/15 text-orange"><Icon className="h-6 w-6" aria-hidden="true" /></span><div className="pt-1 text-base leading-relaxed">{children}</div></li>;
+}
+
+// Shows the Google Maps iframe when VITE_MAPS_EMBED_URL is set; otherwise a highlighted address card (no empty map box).
+const MapBlock = () => {
+  if (site.mapsEmbed) return <iframe title="YUKINO on Google Maps" src={site.mapsEmbed} loading="lazy" className="h-96 w-full rounded-2xl border-0" />;
+  const wa = whatsappLink();
+  return (
+    <div data-reveal="up" className="rounded-2xl border-2 border-orange/40 bg-navy p-6 text-white shadow-xl">
+      <h2 className="font-serif text-2xl">Find YUKINO</h2>
+      <ul className="mt-5 space-y-5">
+        <InfoRow icon={MapPin}><b className="block text-lg">Address</b>{site.address || "Near Wipro Circle, Bodake Wadi, Maan, Hinjawadi, Pune"}</InfoRow>
+        <InfoRow icon={Phone}><b className="block text-lg">Call us</b>{site.phone ? <><a href={`tel:${site.phone}`}>{showPhone(site.phone)}</a>{site.phone2 && <> | <a href={`tel:${site.phone2}`}>{showPhone(site.phone2)}</a></>}</> : "Phone number coming soon"}</InfoRow>
+        {site.email && <InfoRow icon={Mail}><b className="block text-lg">Email</b><a href={`mailto:${site.email}`} className="break-all">{site.email}</a></InfoRow>}
+        {wa && <InfoRow icon={FaWhatsapp}><b className="block text-lg">WhatsApp</b><a href={wa} target="_blank" rel="noreferrer">Chat with us</a></InfoRow>}
+      </ul>
+      <a className="btn btn-primary mt-6" href={mapsSearch()} target="_blank" rel="noreferrer"><Navigation className="mr-2 h-5 w-5" aria-hidden="true" />Open in Google Maps</a>
+    </div>
+  );
+};
 
 export const Location = () => (
   <Page title="Location and connectivity" intro="Near Wipro Circle, Bodake Wadi, Maan, Hinjawadi, Pune. Connected to everything that matters.">
-    <div className="grid gap-10 lg:grid-cols-2"><div><p className="mb-4">{site.address || "Exact address to be shared soon."}</p><MapBlock /><Photo name="building" label="the YUKINO building" className="mt-6 aspect-[4/5] w-full rounded-2xl shadow-xl" /></div><div><h2 className="mb-4 text-2xl">Why this location works</h2><NearbyList /></div></div>
+    <div className="grid gap-10 lg:grid-cols-2"><div><MapBlock /><Photo name="building" label="the YUKINO building" className="mt-6 aspect-[4/5] w-full rounded-2xl shadow-xl" /></div><div><h2 className="mb-4 text-2xl">Why this location works</h2><NearbyList /></div></div>
   </Page>
 );
 
@@ -118,7 +139,7 @@ export function Contact() {
   const [status, setStatus] = useState(null);
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(enquirySchema),
-    defaultValues: { name: "", phone: "", email: "", sharing: params.get("sharing") ?? "", gender: "", checkIn: "", message: "" },
+    defaultValues: { name: "", phone: "", email: "", sharing: params.get("sharing") ?? "", food: params.get("food") ?? "", gender: "", checkIn: "", message: "" },
   });
   const send = handleSubmit(async (v) => {
     try {
@@ -135,6 +156,7 @@ export function Contact() {
           <Field label="Mobile number" error={errors.phone}><input className="field" inputMode="tel" autoComplete="tel" {...register("phone")} /></Field>
           <Field label="Email" error={errors.email}><input className="field" type="email" autoComplete="email" {...register("email")} /></Field>
           <Field label="Sharing type" error={errors.sharing}><select className="field" {...register("sharing")}><option value="">Not sure yet</option>{roomTypes.map((r) => <option key={r.slug} value={r.slug}>{r.name}</option>)}</select></Field>
+          <Field label="Food" error={errors.food}><select className="field" {...register("food")}><option value="">Not sure yet</option>{foodOptions.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></Field>
           <Field label="Gender" error={errors.gender}><select className="field" {...register("gender")}><option value="">Choose</option><option value="male">Male</option><option value="female">Female</option></select></Field>
           <Field label="Check-in date" error={errors.checkIn}><input className="field" type="date" {...register("checkIn")} /></Field>
           <div className="sm:col-span-2"><Field label="Message" error={errors.message}><textarea className="field py-2" rows="4" {...register("message")} /></Field></div>
@@ -142,14 +164,14 @@ export function Contact() {
           {status && <p role="status" className="text-sm sm:col-span-2">{status}</p>}
         </form>
         <div>
-          <p>{site.address || site.area}</p>
-          <p className="mt-1 text-sm">{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : "Email address coming soon"}{site.website && <span className="block">{site.website}</span>}</p>
-          <div className="my-5 flex flex-wrap gap-3">
-            {site.phone ? <a className="btn btn-navy" href={`tel:${site.phone}`}>Call {showPhone(site.phone)}</a> : <button className="btn btn-navy" disabled>Phone coming soon</button>}
-            {site.phone2 && <a className="btn btn-navy" href={`tel:${site.phone2}`}>Call {showPhone(site.phone2)}</a>}
-            {wa ? <a className="btn btn-line" href={wa} target="_blank" rel="noreferrer">WhatsApp us</a> : <button className="btn btn-line" disabled>WhatsApp coming soon</button>}
-          </div>
           <MapBlock />
+          {site.mapsEmbed && (
+            <div className="mt-5 flex flex-wrap gap-3">
+              {site.phone && <a className="btn btn-navy" href={`tel:${site.phone}`}>Call {showPhone(site.phone)}</a>}
+              {site.phone2 && <a className="btn btn-navy" href={`tel:${site.phone2}`}>Call {showPhone(site.phone2)}</a>}
+              {wa && <a className="btn btn-line" href={wa} target="_blank" rel="noreferrer">WhatsApp us</a>}
+            </div>
+          )}
         </div>
       </div>
     </Page>

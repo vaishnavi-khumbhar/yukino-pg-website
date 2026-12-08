@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BedDouble, Building2, UserCheck, Users, Utensils } from "lucide-react";
 import { HeroScene } from "../ui/Scene.jsx";
 import { AnimatedCounter } from "../ui/index.jsx";
-import { STARTING_RENT, amenities } from "../../data/content.js";
+import { AC_NOTE, STARTING_RENT, amenities } from "../../data/content.js";
 import { amenityIcons } from "../ui/amenityIcons.js";
 import { formatINR } from "../../utils/pricing.js";
 import { BASE } from "../../config/site.js";
@@ -40,10 +40,11 @@ export function HeroSection() {
           <span className="line"><span style={{ "--d": "400ms" }} className="gold">Your Second Home.</span></span>
         </h1>
         <p className="rise mt-4 max-w-lg leading-relaxed text-white/85" style={{ "--d": "620ms" }}>Live your way and feel at home. Fully furnished PG and co-living near Wipro Circle, Hinjawadi, for students and working professionals.</p>
-        <Link to="/booking" className="offer-badge rise mt-5 inline-flex flex-wrap items-baseline gap-x-3 rounded-2xl border border-orange/70 bg-white/10 px-5 py-3 backdrop-blur" style={{ "--d": "740ms" }} aria-label={`AC rooms from ${formatINR(STARTING_RENT)} a month. Check availability.`}>
+        <Link to="/booking" className="offer-badge rise mt-5 inline-flex flex-wrap items-baseline gap-x-3 rounded-2xl border border-orange/70 bg-white/10 px-5 py-3 backdrop-blur" style={{ "--d": "740ms" }} aria-label={`AC rooms from ${formatINR(STARTING_RENT)} a month, plus AC charges as per meter reading. Check availability.`}>
           <span className="text-sm sm:text-base">AC rooms from</span>
           <span className="font-serif text-4xl text-orange sm:text-5xl">{formatINR(STARTING_RENT)}</span>
           <span className="text-sm sm:text-base">/ month</span>
+          <span className="basis-full pt-1 text-xs font-medium text-white/85 sm:text-sm">{AC_NOTE}</span>
         </Link>
         <div className="rise mt-4 flex flex-wrap gap-3" style={{ "--d": "860ms" }}>
           <Link to="/rooms" className="btn btn-primary">Explore rooms <ArrowRight size={18} aria-hidden="true" className="arrow" /></Link>

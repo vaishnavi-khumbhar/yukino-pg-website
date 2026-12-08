@@ -2,6 +2,8 @@
 // Unknown values are null on purpose. Do not fill them with guesses.
 // Client's main advertising point: AC rooms from this monthly price. Change it here and it updates everywhere.
 export const STARTING_RENT = 4499;
+// AC rooms start at STARTING_RENT. AC usage is billed on top, by meter reading (client instruction).
+export const AC_NOTE = "+ AC charges as per meter reading";
 
 const shared = [
   "Fully furnished room", "Air conditioning", "High-speed Wi-Fi", "CCTV surveillance", "Housekeeping", "Power backup", "Purified drinking water", "Food facility available", "Parking facility",
@@ -12,16 +14,38 @@ const shared = [
   "Spacious wardrobe", "Study / work desk with chair", "24x7 hot water", "Common lounge area", "Gaming zone", "Terrace lounge", "Cafeteria with grab-and-go counter",
 ];
 
+/* Tentative rate card shared by the client (poster). Amounts are per person per month, except the single person row, which is per flat. */
+export const rateCard = {
+  rows: [
+    { slug: "six-sharing", label: "6 sharing", withoutFood: 4500, withFood: 7000 },
+    { slug: "four-sharing", label: "4 sharing", withoutFood: 6750, withFood: 9250 },
+    { slug: "two-sharing", label: "2 sharing", withoutFood: 13500, withFood: 16000 },
+  ],
+  single: { slug: "single-person", label: "Single person", note: "per flat", withoutFood: 27500, withFood: 29500 },
+  charges: [
+    ["Maintenance", "Per person, per month", "₹250 / ₹350 / ₹500", "As per sharing"],
+    ["Documents and police verification", "One time", "₹1,850", ""],
+    ["AC charges", "Extra, on top of room rent", "As per meter reading", ""],
+    ["Food charges", "Per person, per month", "₹2,500", ""],
+  ],
+  offer: "Limited offer: first 15 candidates only!",
+};
+
+const rateRows = [...rateCard.rows, rateCard.single];
+const rateOf = (slug) => rateRows.find((r) => r.slug === slug);
+
+/* Room types follow the client's rate card: 6, 4 and 2 sharing (per person) and Single person (whole flat).
+   `legacy` is the older photo name (room-<legacy>.jpg) used until a photo with the new name is added. */
 export const roomTypes = [
-  { slug: "single", name: "Single Sharing", bedsLabel: "1 bed", occupancy: 1, monthlyRent: null,
-    description: "Enjoy greater privacy and personal space with our single-sharing accommodation in Hinjawadi. Ideal for students and working professionals who prefer a peaceful and independent living experience." },
-  { slug: "double", name: "Double Sharing", bedsLabel: "2 beds", occupancy: 2, monthlyRent: null,
-    description: "Our double-sharing rooms offer a comfortable balance between privacy, affordability and social living." },
-  { slug: "triple", name: "Triple Sharing", occupancy: 3, monthlyRent: null,
-    description: "Our triple-sharing rooms are designed for residents who prefer a social living experience while enjoying essential modern facilities." },
-  { slug: "four", name: "Four Sharing", occupancy: 4, monthlyRent: null,
-    description: "Our four-sharing rooms are designed for residents looking for comfortable accommodation at an affordable monthly rent." },
-].map((r) => ({ ...r, amenities: shared, images: [] }));
+  { slug: "six-sharing", name: "6 Sharing", bedsLabel: "per flat", legacy: "four", perFlat: false,
+    description: "The most affordable way to live at YUKINO. Share the flat, its hall, balcony, washing machine and fridge with other residents. Rent is per person." },
+  { slug: "four-sharing", name: "4 Sharing", bedsLabel: "per flat", legacy: "triple", perFlat: false,
+    description: "A balance of shared living and personal space, with the same flat facilities. Rent is per person." },
+  { slug: "two-sharing", name: "2 Sharing", bedsLabel: "per flat", legacy: "double", perFlat: false,
+    description: "Two residents share the flat. More privacy and space, with the hall, balcony and all flat facilities. Rent is per person." },
+  { slug: "single-person", name: "Single Person", bedsLabel: "whole flat", legacy: "single", perFlat: true,
+    description: "The whole flat for one person. Maximum privacy and independence. Rent is per flat." },
+].map((r) => { const rate = rateOf(r.slug); return { ...r, rate, monthlyRent: rate.withoutFood, amenities: shared, images: [] }; });
 
 export const offers = [
   { id: "plan-3", name: "3-Month Stay", months: 3, discountPercent: 20, active: true, validUntil: null, roomTypes: null },
@@ -38,7 +62,7 @@ export const offerTerms = [
 // [icon key, title, text, group]. Groups are listed in amenityGroups below.
 export const amenities = [
   ["bed", "Fully furnished rooms", "Move in with your bags. The furniture is already there.", "flat"],
-  ["ac", "AC in every flat", "Air-conditioned rooms, with AC rooms starting from ₹4,499 a month.", "flat"],
+  ["ac", "AC in every flat", "Air-conditioned rooms, with AC rooms starting from ₹4,499 a month. AC charges are extra, as per meter reading.", "flat"],
   ["layout", "1 hall and 2 bedrooms", "Every flat has one hall and two bedrooms.", "flat"],
   ["twobeds", "2 beds in every bedroom", "Each bedroom has only 2 beds.", "flat"],
   ["washer", "Washing machine in every flat", "Every flat has its own washing machine. There is no common laundry facility.", "flat"],
@@ -97,11 +121,12 @@ export const about = [
 ];
 
 export const faqs = [
-  ["What types of rooms are available at YUKINO?", "YUKINO offers Single Sharing, Double Sharing, Triple Sharing and Four Sharing."],
-  ["What is the starting rent at YUKINO?", "AC rooms start from ₹4,499 per month. Actual pricing depends on the selected sharing option."],
+  ["What types of rooms are available at YUKINO?", "YUKINO offers 6 Sharing, 4 Sharing, 2 Sharing and Single Person (the whole flat). Rent is per person per month, except Single Person, which is per flat."],
+  ["What is the starting rent at YUKINO?", "AC rooms start from ₹4,499 per month, plus AC charges as per meter reading. Actual pricing depends on the selected sharing option."],
   ["Where is YUKINO?", "Near Wipro Circle, Bodake Wadi, Maan, Hinjawadi, Pune."],
   ["Is there hot water?", "Yes. YUKINO has 24x7 hot water."],
   ["Is there treated water?", "Yes. YUKINO has a water treatment plant that supplies treated water for hair and skin care."],
+  ["Why does YUKINO treat its water?", "Water in the Hinjawadi area is known to have a high pH level and hardness, which can feel harsh on hair and skin. YUKINO's water treatment plant is there to make everyday water gentler for personal care."],
   ["Who can stay at YUKINO?", "YUKINO provides accommodation for male and female students and working professionals."],
   ["Are the rooms fully furnished?", "Yes. YUKINO provides fully furnished accommodation along with facilities such as AC, Wi-Fi, housekeeping, CCTV surveillance and power backup."],
   ["How is each flat laid out?", "Every flat has 1 hall and 2 bedrooms. Each bedroom has only 2 beds."],
@@ -116,7 +141,7 @@ export const faqs = [
   ["Can I contact YUKINO directly before booking?", "Yes. Call 98230 55115 or 99230 55115, email yukinosupport88@gmail.com, or use WhatsApp for availability, pricing and booking."],
 ];
 
-export const water = ["Advanced water treatment plant", "Purified water supply", "Water quality management", "Regular water quality testing", "Hygienic water for daily use", "Treated water for hair and skin care", "24x7 hot water"];
+export const water = ["Advanced water treatment plant", "Purified water supply", "Water quality management", "Regular water quality testing", "Hygienic water for daily use", "Treated for Hinjawadi's high-pH water", "Treated water for hair and skin care", "24x7 hot water"];
 
 export const nearby = [
   ["work", "Closer to work", "Live just minutes away from major IT parks and business hubs in Hinjawadi."],
@@ -154,19 +179,10 @@ export const hairSkin = [
   ["Helps reduce water hardness"], ["Gentle on hair and skin"], ["Supports everyday personal care"],
 ];
 
-/* Tentative rate card shared by the client (poster). Amounts are per person per month, except the single person row, which is per flat. */
-export const rateCard = {
-  rows: [
-    { label: "6 sharing", withoutFood: 4500, withFood: 7000 },
-    { label: "4 sharing", withoutFood: 6750, withFood: 9250 },
-    { label: "2 sharing", withoutFood: 13500, withFood: 16000 },
-  ],
-  single: { label: "Single person", note: "per flat", withoutFood: 27500, withFood: 29500 },
-  charges: [
-    ["Maintenance", "Per person, per month", "₹250 / ₹350 / ₹500", "As per sharing"],
-    ["Documents and police verification", "One time", "₹1,850", ""],
-    ["AC (optional)", "", "As per meter reading", ""],
-    ["Food charges", "Per person, per month", "₹2,500", ""],
-  ],
-  offer: "Limited offer: first 15 candidates only!",
+// Client-reported local water concern. No pH numbers or lab claims until a test report is supplied.
+export const phNote = {
+  title: "Hinjawadi water has a high pH level",
+  text: "Water in the Hinjawadi area is known to run high on pH, which can leave hair dry and skin tight. YUKINO treats its water at the plant so your daily bath and wash feel gentler.",
+  steps: [["Local water", "High pH and hardness in the area"], ["YUKINO plant", "Treated on site"], ["Your routine", "Gentler on hair and skin, 24x7 hot water"]],
+  short: "Hinjawadi water tends to have a high pH level. Our plant treats it for gentler hair and skin care.",
 };

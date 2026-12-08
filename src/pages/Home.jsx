@@ -2,8 +2,9 @@ import { Link } from "react-router-dom";
 import { HeroSection, Marquee, PropertyStats } from "../components/home/Hero.jsx";
 import { CTASection, FAQAccordion, Photo, SectionHeading } from "../components/ui/index.jsx";
 import BookingSearch from "../components/booking/BookingSearch.jsx";
-import { RoomGrid } from "../components/rooms/RoomCard.jsx";
+import { RateCard } from "../components/offers/index.jsx";
 import { OfferCard, OfferTerms } from "../components/offers/index.jsx";
+import PhNote from "../components/water/PhNote.jsx";
 import { Advantage, AmenityGrid, GalleryGrid, MealList, WaterPoints, NearbyList } from "../components/home/Blocks.jsx";
 import { useCatalog } from "../hooks/useCatalog.js";
 import { usePageMeta } from "../hooks/usePageMeta.js";
@@ -28,7 +29,7 @@ export default function Home() {
 
       <section className="section"><div className="wrap">
         <SectionHeading title="A wonderful place for you">Whether you love your own space or enjoy good company, there's a sharing option for you.</SectionHeading>
-        <RoomGrid catalog={catalog} />
+        <RateCard showRooms hideHeading />
       </div></section>
 
       <section className="section bg-mist"><div className="wrap">
@@ -72,7 +73,7 @@ export default function Home() {
       </div></section>
 
       <section className="section bg-navy text-white"><div className="wrap grid gap-10 lg:grid-cols-2">
-        <div><SectionHeading title="Care begins with clean water">Better water. Better living.</SectionHeading><WaterPoints /><Link to="/water-treatment" className="btn btn-primary mt-8">Advanced water treatment at YUKINO</Link></div>
+        <div><SectionHeading title="Care begins with clean water">Better water. Better living.</SectionHeading><WaterPoints /><PhNote compact dark /><Link to="/water-treatment" className="btn btn-primary mt-8">Advanced water treatment at YUKINO</Link></div>
         <Photo name="water-plant" label="water treatment plant" className="min-h-80 rounded-2xl border border-white/20" />
       </div></section>
 

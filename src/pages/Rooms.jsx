@@ -2,10 +2,11 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { BedDouble, Sofa } from "lucide-react";
 import { moreIcons } from "../components/ui/amenityIcons.js";
-import { STARTING_RENT, roomFeatures, roomPromises } from "../data/content.js";
+import { AC_NOTE, STARTING_RENT, roomFeatures, roomPromises } from "../data/content.js";
 import { formatINR } from "../utils/pricing.js";
 import { PageHeader, Photo, CTASection } from "../components/ui/index.jsx";
-import { Rent, RoomGrid, availabilityText } from "../components/rooms/RoomCard.jsx";
+import { Rent, RateSummary, availabilityText } from "../components/rooms/RoomCard.jsx";
+import { RateCard } from "../components/offers/index.jsx";
 import { useCatalog } from "../hooks/useCatalog.js";
 import { usePageMeta } from "../hooks/usePageMeta.js";
 
@@ -39,20 +40,32 @@ function FlatLayout() {
   );
 }
 
+function AcBanner() {
+  return (
+    <Link to="/booking" data-reveal="up" className="offer-badge mb-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-2xl bg-navy px-6 py-5 text-white">
+      <span className="flex flex-wrap items-baseline gap-x-3"><span className="text-base sm:text-lg">AC rooms from</span><span className="font-serif text-4xl text-orange sm:text-5xl">{formatINR(STARTING_RENT)}</span><span className="text-base sm:text-lg">/ month</span></span>
+      <span className="text-sm text-white/85 sm:text-base">{AC_NOTE}</span>
+    </Link>
+  );
+}
+
 export function Rooms() {
-  usePageMeta("Comfortable PG Rooms in Hinjawadi, Pune", `AC PG rooms in Hinjawadi, Pune near Wipro Circle. AC rooms from ${formatINR(STARTING_RENT)}/month.`);
-  const catalog = useCatalog();
-  return <><PageHeader title="Comfortable PG rooms in Hinjawadi, Pune">AC rooms from {formatINR(STARTING_RENT)} a month. Fully furnished, for male and female residents.</PageHeader><div className="wrap section"><RoomGrid catalog={catalog} /><FlatLayout /><RoomFeatures /></div><CTASection /></>;
+  usePageMeta("Comfortable PG Rooms in Hinjawadi, Pune", `AC PG rooms in Hinjawadi, Pune near Wipro Circle. AC rooms from ${formatINR(STARTING_RENT)}/month, plus AC charges as per meter reading.`);
+  return <><PageHeader title="Comfortable PG rooms in Hinjawadi, Pune">AC rooms from {formatINR(STARTING_RENT)} a month, {AC_NOTE}. Fully furnished, for male and female residents.</PageHeader><div className="wrap section"><AcBanner /><RateCard showRooms hideHeading /><FlatLayout /><RoomFeatures /></div><CTASection /></>;
 }
 
 function RoomGallery({ room }) {
   const [active, setActive] = useState(0);
-  const names = [`room-${room.slug}`, `room-${room.slug}-2`, `room-${room.slug}-3`];
+  const names = ["", "-2", "-3"].map((x) => [`room-${room.slug}${x}`, room.legacy && `room-${room.legacy}${x}`].filter(Boolean));
   const labels = [`${room.name} bedroom`, `${room.name} storage`, `${room.name} bathroom`];
+  const [missing, setMissing] = useState({});
+  const markMissing = (i) => setMissing((m) => (m[i] ? m : { ...m, [i]: true }));
+  const visible = labels.map((_, i) => i).filter((i) => !missing[i]);
+  const current = missing[active] ? (visible[0] ?? 0) : active;
   return (
     <div>
-      <div className="overflow-hidden rounded-2xl"><Photo src={room.images[active]} name={names[active]} label={labels[active] ?? room.name} eager className="aspect-[4/3] w-full" imgClass="origin-top scale-[1.2]" /></div>
-      <div className="mt-3 grid grid-cols-3 gap-3">{labels.map((l, i) => <button key={l} onClick={() => setActive(i)} aria-pressed={i === active} aria-label={`Show ${l}`} className={`overflow-hidden rounded-lg border-2 ${i === active ? "border-orange" : "border-transparent"}`}><Photo compact src={room.images[i]} name={names[i]} label={l} className="aspect-[4/3] w-full" imgClass="origin-top scale-[1.2]" /></button>)}</div>
+      <div className="overflow-hidden rounded-2xl"><Photo src={room.images[current]} name={names[current]} label={labels[current] ?? room.name} eager className="aspect-[4/3] w-full" imgClass="origin-top scale-[1.2]" /></div>
+      {visible.length > 1 && <div className="mt-3 grid grid-cols-3 gap-3">{visible.map((i) => <button key={labels[i]} onClick={() => setActive(i)} aria-pressed={i === current} aria-label={`Show ${labels[i]}`} className={`overflow-hidden rounded-lg border-2 ${i === current ? "border-orange" : "border-transparent"}`}><Photo compact hideIfMissing onMissing={() => markMissing(i)} src={room.images[i]} name={names[i]} label={labels[i]} className="aspect-[4/3] w-full" imgClass="origin-top scale-[1.2]" /></button>)}</div>}
     </div>
   );
 }
@@ -65,7 +78,7 @@ export function RoomDetails() {
   if (error) return <p role="alert" className="wrap section">Room could not load: {error}</p>;
   if (!data) return <div className="wrap section"><div className="h-96 animate-pulse rounded-2xl bg-mist" /></div>;
   if (!room) return <div className="wrap section"><h1 className="text-4xl">Room type not found</h1><Link to="/rooms" className="btn btn-navy mt-5">See all rooms</Link></div>;
-  const facts = [["Sharing", "Option available in every flat"], ["Available beds", availabilityText(room)], ["Accommodation", "Male and female (separate allocation)"], ["Check-in", "Choose your date when booking"]];
+  const facts = [["Rent basis", room.rate ? (room.perFlat ? "Per flat, per month" : "Per person, per month") : "Option available in every flat"], ["Available beds", availabilityText(room)], ["Accommodation", "Male and female (separate allocation)"], ["Check-in", "Choose your date when booking"]];
   return (
     <>
       <div className="wrap section grid gap-10 lg:grid-cols-2">
@@ -73,7 +86,7 @@ export function RoomDetails() {
         <div>
           <h1 className="text-4xl md:text-5xl">{room.name}</h1>
           <p className="mt-4 leading-relaxed">{room.description}</p>
-          <div className="mt-6"><Rent room={room} /></div>
+          <div className="mt-6"><Rent room={room} /><RateSummary full /></div>
           <dl className="mt-6">{facts.map(([k, v]) => <div key={k} className="flex justify-between gap-4 border-b border-navy/10 py-3 text-sm"><dt>{k}</dt><dd className="text-right font-medium">{v}</dd></div>)}</dl>
           <div className="mt-6 flex flex-wrap gap-3"><Link className="btn btn-primary" to={`/booking?sharing=${room.slug}`}>Book now</Link><Link className="btn btn-line" to={`/contact?sharing=${room.slug}`}>Enquire</Link></div>
           <h2 className="mt-10 text-2xl">What's included</h2>

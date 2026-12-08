@@ -7,6 +7,7 @@ const email = z.string().trim().email("Enter a valid email address");
 export const enquirySchema = z.object({
   name, phone, email,
   sharing: z.string(),
+  food: z.string().optional(),
   gender: z.enum(["male", "female"], { errorMap: () => ({ message: "Choose one" }) }),
   checkIn: z.string(),
   message: z.string().trim().max(1000, "Keep it under 1000 characters"),
@@ -16,6 +17,7 @@ export const quickEnquirySchema = z.object({
   name, phone,
   gender: z.enum(["male", "female"], { errorMap: () => ({ message: "Choose one" }) }),
   sharing: z.string(),
+  food: z.string().optional(),
   message: z.string().trim().max(1000, "Keep it under 1000 characters"),
 });
 

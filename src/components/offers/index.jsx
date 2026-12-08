@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { findOffer, formatINR, quote } from "../../utils/pricing.js";
-import { STARTING_RENT, offerTerms, rateCard } from "../../data/content.js";
+import { BedDouble, Layers, ShieldCheck, Users } from "lucide-react";
+import { Photo } from "../ui/index.jsx";
+import { findOffer, foodOptions, formatINR, quote, rentFor, rentUnit } from "../../utils/pricing.js";
+import { STARTING_RENT, offerTerms, rateCard, roomPromises } from "../../data/content.js";
 
-export function Breakdown({ q }) {
-  const rows = [["Monthly rent", formatINR(q.monthlyRent)], ["Duration", `${q.months} month${q.months > 1 ? "s" : ""}`], ["Regular accommodation amount", formatINR(q.regular)],
+export function Breakdown({ q, rentLabel = "Monthly rent" }) {
+  const rows = [[rentLabel, formatINR(q.monthlyRent)], ["Duration", `${q.months} month${q.months > 1 ? "s" : ""}`], ["Regular accommodation amount", formatINR(q.regular)],
     ["Applicable discount", `${q.discountPercent}%`], ["Discount amount", `− ${formatINR(q.discount)}`], ["Accommodation payable", formatINR(q.accommodation)],
     ["Security deposit", q.depositPending ? "To be confirmed" : formatINR(q.deposit)], ...q.charges.map((c) => [c.label, formatINR(c.amount)])];
   return (
@@ -34,10 +36,11 @@ export function OfferTerms() {
 }
 
 export function PricingCalculator({ catalog }) {
-  const [slug, setSlug] = useState("single");
+  const [slug, setSlug] = useState("six-sharing");
   const [months, setMonths] = useState(3);
+  const [food, setFood] = useState("without");
   const room = catalog.roomTypes.find((r) => r.slug === slug) ?? catalog.roomTypes[0];
-  const rent = room.monthlyRent ?? STARTING_RENT;
+  const rent = rentFor(room, food) ?? STARTING_RENT;
   const q = quote({ monthlyRent: rent, months, offer: findOffer(catalog.offers, months, room.slug), deposit: catalog.deposit, charges: catalog.charges });
   return (
     <div className="card grid gap-8 p-6 text-ink md:grid-cols-2 md:p-8">
@@ -46,26 +49,54 @@ export function PricingCalculator({ catalog }) {
         <label className="label mt-5">Sharing type
           <select className="field" value={room.slug} onChange={(e) => setSlug(e.target.value)}>{catalog.roomTypes.map((r) => <option key={r.slug} value={r.slug}>{r.name}</option>)}</select>
         </label>
+        <label className="label mt-4">Food
+          <select className="field" value={food} onChange={(e) => setFood(e.target.value)}>{foodOptions.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
+        </label>
         <label className="label mt-4">Duration
           <select className="field" value={months} onChange={(e) => setMonths(Number(e.target.value))}>
             <option value={1}>Monthly</option><option value={3}>3-month plan</option><option value={6}>6-month plan</option>
           </select>
         </label>
-        {!room.monthlyRent && <p className="mt-4 text-sm">The price for {room.name} is not published yet, so this uses the {formatINR(rent)} starting rent. Your actual rent may be higher.</p>}
-        <Link to={`/booking?sharing=${room.slug}&months=${months}`} className="btn btn-primary mt-5">Check availability</Link>
+        {rentFor(room, food) == null && <p className="mt-4 text-sm">The price for {room.name} is not published yet, so this uses the {formatINR(rent)} starting rent. Your actual rent may be higher.</p>}
+        <Link to={`/booking?sharing=${room.slug}&months=${months}&food=${food}`} className="btn btn-primary mt-5">Check availability</Link>
       </div>
-      <Breakdown q={q} />
+      <Breakdown q={q} rentLabel={`Monthly rent (${room.rate ? `${rentUnit(room)}, ` : ""}${food === "with" ? "with food" : "without food"})`} />
     </div>
   );
 }
 
-export function RateCard() {
+/* One tile per row of the rate table, in the same order. Older photo names are used as a fallback. */
+const roomTiles = [
+  [["room-six-sharing", "room-four"], "6 Sharing", "Per flat"],
+  [["room-four-sharing", "room-triple"], "4 Sharing", "Per flat"],
+  [["room-two-sharing", "room-double"], "2 Sharing", "Per flat"],
+  [["room-single-person", "room-single"], "Single Person", "Whole flat"],
+];
+const promiseIcons = [BedDouble, Layers, Users, ShieldCheck];
+
+export function RateCard({ showRooms = false, hideHeading = false }) {
   const { rows, single, charges, offer } = rateCard;
   return (
-    <section className="mt-16" aria-labelledby="rate-card">
-      <div data-reveal="up" className="max-w-2xl">
-        <h2 id="rate-card" className="text-3xl md:text-4xl">Tentative rate card</h2>
-        <span aria-hidden="true" className="rule mt-3 block" />
+    <section className={hideHeading ? "mt-8" : "mt-16"} aria-labelledby="rate-card">
+      {showRooms && (
+        <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {roomTiles.map(([names, title, note], i) => (
+            <li key={title} data-reveal="up" style={{ "--d": `${i * 100}ms` }}>
+              <figure className="group">
+                <div className="overflow-hidden rounded-2xl shadow-lg">
+                  <Photo name={names} label={`${title} room`} compact className="aspect-[4/3] w-full transition duration-700 group-hover:scale-105" />
+                </div>
+                <figcaption className="mt-3 text-center">
+                  <span className="block font-serif text-xl">{title}</span>
+                  <span className="text-sm opacity-70">{note}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div data-reveal="up" className={`max-w-2xl ${showRooms ? "mt-10" : ""}`}>
+        {hideHeading ? <h2 id="rate-card" className="sr-only">Tentative rate card</h2> : <><h2 id="rate-card" className="text-3xl md:text-4xl">Tentative rate card</h2><span aria-hidden="true" className="rule mt-3 block" /></>}
         <p className="mt-3 opacity-80">Rent is per person per month and depends on the sharing option in the flat. Rates are tentative and may change before final confirmation.</p>
       </div>
       <div data-reveal="up" className="mt-8 overflow-x-auto rounded-2xl shadow-lg ring-1 ring-navy/10">
@@ -108,6 +139,11 @@ export function RateCard() {
       <Link to="/booking" data-reveal="up" className="offer-badge mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-orange px-6 py-4 font-serif text-xl text-navy">
         <span>{offer}</span><span className="text-base font-sans font-semibold underline">Book your stay</span>
       </Link>
+      {showRooms && (
+        <ul className="mt-6 grid gap-3 rounded-2xl bg-navy p-4 text-white sm:grid-cols-2 lg:grid-cols-4">
+          {roomPromises.map((t, i) => { const Icon = promiseIcons[i]; return <li key={t} data-reveal="zoom" className="flex items-center gap-3 text-sm"><Icon size={24} aria-hidden="true" className="shrink-0 text-orange" />{t}</li>; })}
+        </ul>
+      )}
     </section>
   );
 }

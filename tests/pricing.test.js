@@ -25,3 +25,13 @@ test("monthly, inactive, expired and restricted offers give no discount", () => 
   assert.equal(findOffer([{ ...offers[0], roomTypes: ["double"] }], 3, "single"), null);
 });
 test("rejects a missing rent", () => assert.throws(() => quote({ monthlyRent: null, months: 3 })));
+
+test("rentFor picks the rate card price for the food choice", async () => {
+  const { rentFor, foodLabel } = await import("../src/utils/pricing.js");
+  const room = { rate: { withoutFood: 4500, withFood: 7000 }, monthlyRent: 4500 };
+  assert.equal(rentFor(room, "without"), 4500);
+  assert.equal(rentFor(room, "with"), 7000);
+  assert.equal(rentFor({ monthlyRent: 9000 }, "with"), 9000);
+  assert.equal(rentFor({}, "with"), null);
+  assert.equal(foodLabel("with"), "With food");
+});

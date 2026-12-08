@@ -5,10 +5,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, Send, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { POPUP_DELAY_MS } from "../../config/site.js";
-import { STARTING_RENT, roomTypes } from "../../data/content.js";
+import { AC_NOTE, STARTING_RENT, roomTypes } from "../../data/content.js";
 import { formatINR } from "../../utils/pricing.js";
 import { submitEnquiry } from "../../services/api.js";
 import { quickEnquirySchema } from "../../utils/validation.js";
+import { foodOptions } from "../../utils/pricing.js";
 import { whatsappLink } from "../../utils/whatsapp.js";
 import { OPEN_ENQUIRY } from "../../utils/enquiryPopup.js";
 
@@ -26,7 +27,7 @@ export default function EnquiryPopup() {
   const [status, setStatus] = useState(null);
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(quickEnquirySchema),
-    defaultValues: { name: "", phone: "", gender: "", sharing: "", message: "" },
+    defaultValues: { name: "", phone: "", gender: "", sharing: "", food: "", message: "" },
   });
 
   const open = () => {
@@ -65,6 +66,7 @@ export default function EnquiryPopup() {
           <h2 id="enquiry-title" className="mt-3 pr-8 text-2xl md:text-3xl">Find the right room for your stay</h2>
           <p className="mt-3 text-sm text-white/80">Share your details and our team will get back to you.</p>
           <p className="mt-3 inline-block rounded-full bg-orange px-3 py-1 text-sm font-semibold text-navy">AC rooms from {formatINR(STARTING_RENT)} / month</p>
+          <p className="mt-1 text-xs text-white/80">{AC_NOTE}</p>
           <ul className="mt-5 hidden space-y-3 text-sm md:block">
             {points.map((p, i) => <li key={p} className="slide-in flex items-center gap-3" style={{ "--d": `${200 + i * 120}ms` }}><span className="grid size-5 shrink-0 place-items-center rounded-full bg-orange text-navy"><Check size={13} aria-hidden="true" /></span>{p}</li>)}
           </ul>
@@ -75,6 +77,7 @@ export default function EnquiryPopup() {
           <Field label="Phone *" error={errors.phone}><input className={input} placeholder="Mobile number" inputMode="tel" autoComplete="tel" {...register("phone")} /></Field>
           <Field label="Accommodation *" error={errors.gender}><select className={input} {...register("gender")}><option value="">Male or female</option><option value="male">Male</option><option value="female">Female</option></select></Field>
           <Field label="Sharing type" error={errors.sharing}><select className={input} {...register("sharing")}><option value="">Select (optional)</option>{roomTypes.map((r) => <option key={r.slug} value={r.slug}>{r.name}</option>)}</select></Field>
+          <div className="sm:col-span-2"><Field label="Food package" error={errors.food}><select className={input} {...register("food")}><option value="">Not sure yet (optional)</option>{foodOptions.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></Field></div>
           <div className="sm:col-span-2"><Field label="Message" error={errors.message}><textarea rows="3" className={`${input} py-2`} placeholder="Move-in date, food requirement, etc." {...register("message")} /></Field></div>
           <button className="btn btn-navy btn-edge sm:col-span-2" disabled={isSubmitting}>{isSubmitting ? "Sending…" : "Send enquiry"} <Send size={17} aria-hidden="true" /></button>
           {status && <p role="status" className="text-sm sm:col-span-2">{status}</p>}

@@ -1,6 +1,9 @@
 // Thin client for Supabase's REST API. Uses the public anon key only; RLS does the protecting.
 import { site, isDemo } from "../config/site.js";
 import * as demo from "../data/content.js";
+import { foodLabel } from "../utils/pricing.js";
+
+const withFood = (food, text) => [food && `Food: ${foodLabel(food)}`, text].filter(Boolean).join(". ");
 
 async function request(path, body) {
   const res = await fetch(`${site.supabaseUrl}/rest/v1/${path}`, {
@@ -30,7 +33,7 @@ export async function getAvailability({ gender, sharing, checkIn, months }) {
 export async function submitEnquiry(v) {
   if (isDemo) return { demo: true };
   await rpc("create_enquiry", { p_slug: site.propertySlug, p_name: v.name, p_phone: v.phone, p_email: v.email || null,
-    p_sharing: v.sharing || null, p_gender: v.gender, p_check_in: v.checkIn || null, p_message: v.message });
+    p_sharing: v.sharing || null, p_gender: v.gender, p_check_in: v.checkIn || null, p_message: withFood(v.food, v.message) });
   return { demo: false };
 }
 
@@ -38,6 +41,6 @@ export async function requestBooking(b) {
   if (isDemo) return { demo: true, code: null, status: "not_sent" };
   const row = await rpc("create_booking_request", { p_slug: site.propertySlug, p_gender: b.gender, p_room_type: b.sharing,
     p_check_in: b.checkIn, p_months: b.months, p_name: b.name, p_phone: b.phone, p_email: b.email,
-    p_emergency: b.emergencyContact || null, p_notes: b.requirements || null });
+    p_emergency: b.emergencyContact || null, p_notes: withFood(b.food, b.requirements) || null });
   return { demo: false, code: row.code, status: row.status };
 }

@@ -23,3 +23,13 @@ export function quote({ monthlyRent, months, offer = null, deposit = null, charg
   return { monthlyRent, months, regular, discountPercent, discount, accommodation, deposit, charges,
     total: accommodation + (deposit ?? 0) + extra, depositPending: deposit === null };
 }
+
+export const foodOptions = [["without", "Without food"], ["with", "With food"]];
+export const foodLabel = (v) => (v === "with" ? "With food" : v === "without" ? "Without food" : "");
+/** Rent for a room type and food choice. Uses the rate card when the room has one, else the stored monthly rent. */
+export function rentFor(room, food = "without") {
+  const r = room?.rate;
+  if (!r) return room?.monthlyRent ?? null;
+  return food === "with" ? r.withFood : r.withoutFood;
+}
+export const rentUnit = (room) => (room?.perFlat ? "per flat" : "per person");
