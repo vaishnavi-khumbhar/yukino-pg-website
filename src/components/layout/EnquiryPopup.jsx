@@ -5,7 +5,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, Send, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { POPUP_DELAY_MS } from "../../config/site.js";
-import { roomTypes } from "../../data/content.js";
+import { STARTING_RENT, roomTypes } from "../../data/content.js";
+import { formatINR } from "../../utils/pricing.js";
 import { submitEnquiry } from "../../services/api.js";
 import { quickEnquirySchema } from "../../utils/validation.js";
 import { whatsappLink } from "../../utils/whatsapp.js";
@@ -63,6 +64,7 @@ export default function EnquiryPopup() {
           <p className="eyebrow">Quick enquiry</p>
           <h2 id="enquiry-title" className="mt-3 pr-8 text-2xl md:text-3xl">Find the right room for your stay</h2>
           <p className="mt-3 text-sm text-white/80">Share your details and our team will get back to you.</p>
+          <p className="mt-3 inline-block rounded-full bg-orange px-3 py-1 text-sm font-semibold text-navy">AC rooms from {formatINR(STARTING_RENT)} / month</p>
           <ul className="mt-5 hidden space-y-3 text-sm md:block">
             {points.map((p, i) => <li key={p} className="slide-in flex items-center gap-3" style={{ "--d": `${200 + i * 120}ms` }}><span className="grid size-5 shrink-0 place-items-center rounded-full bg-orange text-navy"><Check size={13} aria-hidden="true" /></span>{p}</li>)}
           </ul>

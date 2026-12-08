@@ -3,13 +3,16 @@ const env = import.meta.env ?? {};
 export const site = {
   name: "YUKINO™",
   tagline: "Comfort • Community • Care",
-  area: "Hinjawadi Phase 1, Pune, Maharashtra",
+  area: "Hinjawadi, Pune, Maharashtra",
   propertySlug: env.VITE_PROPERTY_SLUG || "yukino-hinjawadi",
-  // 910000000000 is a deliberately non-working dummy. Set VITE_WHATSAPP_NUMBER in .env.
-  whatsapp: (env.VITE_WHATSAPP_NUMBER || "910000000000").replace(/\D/g, ""),
-  phone: env.VITE_PHONE_NUMBER || "",
-  email: env.VITE_EMAIL || "",
-  address: env.VITE_ADDRESS || "",
+  // Contact details are from the client's poster. Override any of them with VITE_* variables.
+  // WhatsApp uses the first poster number. Change VITE_WHATSAPP_NUMBER if the WhatsApp line is different.
+  whatsapp: (env.VITE_WHATSAPP_NUMBER || "919823055115").replace(/\D/g, ""),
+  phone: env.VITE_PHONE_NUMBER || "+919823055115",
+  phone2: env.VITE_PHONE_NUMBER_2 || "+919923055115",
+  email: env.VITE_EMAIL || "yukinosupport88@gmail.com",
+  website: env.VITE_WEBSITE || "www.yukino.in",
+  address: env.VITE_ADDRESS || "Near Wipro Circle, Bodake Wadi, Maan, Hinjawadi, Pune",
   mapsEmbed: env.VITE_MAPS_EMBED_URL || "",
   supabaseUrl: env.VITE_SUPABASE_URL || "",
   supabaseKey: env.VITE_SUPABASE_ANON_KEY || "",
@@ -23,3 +26,6 @@ export const POPUP_DELAY_MS = (Number(env.VITE_POPUP_DELAY_SECONDS) || 5) * 1000
 export const BASE = env.BASE_URL || "/";
 
 export const isDemo = !(site.supabaseUrl && site.supabaseKey);
+
+/** "+919823055115" -> "98230 55115" for display. */
+export const showPhone = (p) => { const d = String(p || "").replace(/\D/g, "").slice(-10); return d ? `${d.slice(0, 5)} ${d.slice(5)}` : ""; };

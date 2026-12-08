@@ -154,3 +154,9 @@ main { overflow-x: clip; }
 @keyframes bubble { 0% { translate: 0 0; opacity: 0; } 12% { opacity: .9; } 100% { translate: var(--dx, 16px) -640px; opacity: 0; } }
 @keyframes ripple { 0% { scale: .7; opacity: .8; } 100% { scale: 1.5; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .bubble, .ripple { display: none; } }
+
+/* Price badge in the hero: the client's main advertising point. */
+.offer-badge { animation: offer-glow 2.8s ease-in-out infinite; transition: scale .25s; }
+.offer-badge:hover { scale: 1.03; }
+@keyframes offer-glow { 0%, 100% { box-shadow: 0 0 0 0 rgb(255 138 0 / .0); } 50% { box-shadow: 0 0 28px 4px rgb(255 138 0 / .45); } }
+@media (prefers-reduced-motion: reduce) { .offer-badge { animation: none; } }

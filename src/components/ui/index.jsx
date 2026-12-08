@@ -28,8 +28,10 @@ const types = ["jpg", "jpeg", "png", "webp", "jfif", "avif"];
  */
 export function Photo({ src, name, label, className = "", eager = false, compact = false, imgClass = "", icon: Icon }) {
   const [attempt, setAttempt] = useState(0);
-  useEffect(() => { setAttempt(0); }, [name, src]);
-  const url = src || (name && attempt < types.length ? `${BASE}images/${name}.${types[attempt]}` : null);
+  const nameKey = [].concat(name || []).join("|");
+  useEffect(() => { setAttempt(0); }, [nameKey, src]);
+  const candidates = [].concat(name || []).flatMap((n) => types.map((t) => `${BASE}images/${n}.${t}`));
+  const url = src || (attempt < candidates.length ? candidates[attempt] : null);
   if (!url && Icon) return (
     <div role="img" aria-label={`Placeholder. Photo to come: ${label}`} className={`relative grid place-items-center overflow-hidden bg-gradient-to-br from-navy via-[#14406b] to-navy ${className}`}>
       <Icon aria-hidden="true" strokeWidth={1.25} className="bob size-1/4 max-h-28 min-h-12 text-white/85" />
@@ -37,7 +39,7 @@ export function Photo({ src, name, label, className = "", eager = false, compact
     </div>
   );
   if (!url) return <Scene label={label} className={className} compact={compact} />;
-  return <img key={url} src={url} alt={label} loading={eager ? "eager" : "lazy"} onError={() => setAttempt(src ? types.length : attempt + 1)} className={`object-cover ${className} ${imgClass}`} />;
+  return <img key={url} src={url} alt={label} loading={eager ? "eager" : "lazy"} onError={() => setAttempt(src ? candidates.length : attempt + 1)} className={`object-cover ${className} ${imgClass}`} />;
 }
 
 export function AnimatedCounter({ value }) {

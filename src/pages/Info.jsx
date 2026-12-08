@@ -4,12 +4,14 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Dumbbell, DoorOpen, Laptop, Sofa, Utensils } from "lucide-react";
 import { CTASection, FAQAccordion, PageHeader, Photo } from "../components/ui/index.jsx";
-import { AmenityGrid, GalleryGrid, MealList, NearbyList } from "../components/home/Blocks.jsx";
-import { OfferCard, OfferTerms, PricingCalculator } from "../components/offers/index.jsx";
+import { Advantage, AmenityGrid, FoodCommitments, GalleryGrid, MealList, NearbyList } from "../components/home/Blocks.jsx";
+import { OfferCard, OfferTerms, PricingCalculator, RateCard } from "../components/offers/index.jsx";
 import { useCatalog } from "../hooks/useCatalog.js";
 import { usePageMeta } from "../hooks/usePageMeta.js";
-import { about, amenities, amenityGroups, faqs, galleryCategories, roomTypes, values } from "../data/content.js";
-import { site } from "../config/site.js";
+import { STARTING_RENT, about, amenities, amenityGroups, belong, faqs, galleryCategories, roomTypes, values } from "../data/content.js";
+import { formatINR } from "../utils/pricing.js";
+import { moreIcons } from "../components/ui/amenityIcons.js";
+import { site, showPhone } from "../config/site.js";
 import { submitEnquiry } from "../services/api.js";
 import { enquirySchema } from "../utils/validation.js";
 import { whatsappLink } from "../utils/whatsapp.js";
@@ -20,36 +22,43 @@ function Page({ title, meta, intro, children, cta = true }) {
 }
 
 export const About = () => (
-  <Page title="More than a place to stay." meta="About YUKINO, premium PG and co-living in Hinjawadi Phase 1, Pune.">
-    <div className="grid gap-10 lg:grid-cols-2"><div className="space-y-5 leading-relaxed">{about.map((p) => <p key={p}>{p}</p>)}</div><Photo name="common-area" label="common area" className="min-h-80 rounded-2xl" /></div>
+  <Page title="More than a place to stay." meta="About YUKINO, premium PG and co-living near Wipro Circle, Hinjawadi, Pune.">
+    <div className="grid gap-10 lg:grid-cols-2"><div className="space-y-5 leading-relaxed">{about.map((p) => <p key={p}>{p}</p>)}</div><Photo name="building" label="the YUKINO building" className="aspect-[4/5] w-full rounded-2xl shadow-xl" /></div>
     <dl className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{values.map(([t, d]) => <div key={t} className="border-t-2 border-orange pt-4"><dt className="font-serif text-xl">{t}</dt><dd className="mt-2 text-sm">{d}</dd></div>)}</dl>
+    <div className="mt-20"><Advantage /></div>
+    <section className="mt-20 rounded-3xl bg-mist p-6 text-center md:p-12" aria-labelledby="belong">
+      <h2 id="belong" data-reveal="up" className="text-3xl md:text-5xl">More than a stay, a place to belong.</h2>
+      <ul className="mt-8 grid gap-6 sm:grid-cols-3">{belong.map(([key, t], i) => { const Icon = moreIcons[key]; return <li key={key} data-reveal="up" style={{ "--d": `${i * 120}ms` }} className="flex flex-col items-center gap-3"><span className="icon-box"><Icon aria-hidden="true" /></span><span className="font-serif text-xl">{t}</span></li>; })}</ul>
+    </section>
   </Page>
 );
 
 export function Offers() {
   const { data, error } = useCatalog();
   return (
-    <Page title="Pricing and offers" intro="Starting accommodation rent is ₹12,000 a month. Stay 3 or 6 months and pay less.">
-      {error && <p role="alert">Offers could not load: {error}</p>}
-      {data && <>
+    <Page title="Pricing and offers" intro={`AC rooms start from ${formatINR(STARTING_RENT)} a month. Stay 3 or 6 months and pay less.`}>
+      <RateCard />
+      {error && <p role="alert" className="mt-10">Offers could not load: {error}</p>}
+      {data && <div className="mt-16">
+        <h2 className="mb-6 text-3xl md:text-4xl">Stay longer, pay less</h2>
         <div className="grid gap-5 rounded-3xl bg-mist p-4 md:grid-cols-2">{data.offers.filter((o) => o.active).map((o) => <OfferCard key={o.id} offer={o} />)}</div>
         <OfferTerms />
         <div className="mt-10"><PricingCalculator catalog={data} /></div>
-      </>}
+      </div>}
     </Page>
   );
 }
 
 const spaces = [
-  ["rooftop-dining", "rooftop dining hall with scenic view and cafe-style seating", Utensils, "Rooftop dining hall. Cafe-style seating, not just tables and chairs.", "h-60 md:h-72"],
-  ["rooftop-gym", "rooftop gym", Dumbbell, "Rooftop gym", "h-60 md:h-72"],
-  ["working-space", "designated working space", Laptop, "Designated working space", "aspect-[4/3]"],
-  ["flat-hall", "hall inside the flat", Sofa, "Hall in every flat", "aspect-[4/3]"],
-  ["flat-balcony", "glass-view balcony", DoorOpen, "Glass-view balcony", "aspect-[4/3]"],
+  [["rooftop-dining", "gallery-dining"], "rooftop dining hall with scenic view and cafe-style seating", Utensils, "Rooftop dining hall. Cafe-style seating, not just tables and chairs.", "h-60 md:h-72"],
+  [["rooftop-gym"], "rooftop gym", Dumbbell, "Rooftop gym", "h-60 md:h-72"],
+  [["working-space", "gallery-common-areas"], "designated working space", Laptop, "Designated working space", "aspect-[4/3]"],
+  [["flat-hall"], "hall inside the flat", Sofa, "Hall in every flat", "aspect-[4/3]"],
+  [["flat-balcony", "gallery-property"], "glass-view balcony", DoorOpen, "Glass-view balcony", "aspect-[4/3]"],
 ];
 
 export const Amenities = () => (
-  <Page title="Amenities" intro="Your own washing machine, refrigerator, hall and balcony in every flat. A rooftop gym, a rooftop dining hall and a place to work in the building.">
+  <Page title="Amenities" intro="More than amenities, it is a lifestyle. Every facility is thoughtfully curated to make everyday living comfortable, convenient and truly enriching, and all of it is included in your stay.">
     {amenityGroups.map(([group, title, text], i) => {
       const items = amenities.filter((a) => a[3] === group);
       return (
@@ -63,7 +72,7 @@ export const Amenities = () => (
       <div data-reveal="up" className="max-w-2xl"><h2 id="am-spaces" className="text-3xl md:text-4xl">Spaces to relax, work and eat</h2><span aria-hidden="true" className="rule mt-3 block" /><p className="mt-3 opacity-80">Photographs are on the way. Placeholders mark each space until then.</p></div>
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         {spaces.map(([name, label, Icon, caption, cls], i) => (
-          <figure key={name} data-reveal={i % 2 ? "right" : "left"} className={`group relative overflow-hidden rounded-2xl shadow-lg ${i === 0 ? "md:col-span-2" : ""}`}>
+          <figure key={name[0]} data-reveal={i % 2 ? "right" : "left"} className={`group relative overflow-hidden rounded-2xl shadow-lg ${i === 0 ? "md:col-span-2" : ""}`}>
             <Photo name={name} label={label} icon={Icon} compact className={`w-full transition duration-700 group-hover:scale-105 ${cls}`} />
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/90 to-transparent p-4 pt-10 font-serif text-lg text-white">{caption}</figcaption>
           </figure>
@@ -76,6 +85,7 @@ export const Amenities = () => (
 export const Food = () => (
   <Page title="Food and dining" intro="Breakfast, lunch and dinner, just like ghar ka khana.">
     <div className="grid gap-10 lg:grid-cols-2"><div><MealList /></div><div className="grid grid-cols-2 gap-4"><Photo name="food" label="meals" className="aspect-square rounded-2xl" /><Photo name="dining" label="dining area" className="aspect-square rounded-2xl" /><Photo name="kitchen" label="kitchen" className="col-span-2 aspect-[2/1] rounded-2xl" /></div></div>
+    <FoodCommitments />
   </Page>
 );
 
@@ -94,8 +104,8 @@ const MapBlock = () => site.mapsEmbed
   : <div className="grid h-72 place-items-center rounded-2xl bg-mist p-6 text-center text-sm">Google Maps will appear here once the property link is added.</div>;
 
 export const Location = () => (
-  <Page title="Location and connectivity" intro="Hinjawadi Phase 1, Pune. Connected to everything that matters.">
-    <div className="grid gap-10 lg:grid-cols-2"><div><p className="mb-4">{site.address || "Exact address to be shared soon."}</p><MapBlock /></div><div><h2 className="mb-4 text-2xl">Nearby categories</h2><NearbyList /></div></div>
+  <Page title="Location and connectivity" intro="Near Wipro Circle, Bodake Wadi, Maan, Hinjawadi, Pune. Connected to everything that matters.">
+    <div className="grid gap-10 lg:grid-cols-2"><div><p className="mb-4">{site.address || "Exact address to be shared soon."}</p><MapBlock /><Photo name="building" label="the YUKINO building" className="mt-6 aspect-[4/5] w-full rounded-2xl shadow-xl" /></div><div><h2 className="mb-4 text-2xl">Why this location works</h2><NearbyList /></div></div>
   </Page>
 );
 
@@ -133,9 +143,10 @@ export function Contact() {
         </form>
         <div>
           <p>{site.address || site.area}</p>
-          <p className="mt-1 text-sm">{site.email || "Email address coming soon"}</p>
+          <p className="mt-1 text-sm">{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : "Email address coming soon"}{site.website && <span className="block">{site.website}</span>}</p>
           <div className="my-5 flex flex-wrap gap-3">
-            {site.phone ? <a className="btn btn-navy" href={`tel:${site.phone}`}>Call us</a> : <button className="btn btn-navy" disabled>Phone coming soon</button>}
+            {site.phone ? <a className="btn btn-navy" href={`tel:${site.phone}`}>Call {showPhone(site.phone)}</a> : <button className="btn btn-navy" disabled>Phone coming soon</button>}
+            {site.phone2 && <a className="btn btn-navy" href={`tel:${site.phone2}`}>Call {showPhone(site.phone2)}</a>}
             {wa ? <a className="btn btn-line" href={wa} target="_blank" rel="noreferrer">WhatsApp us</a> : <button className="btn btn-line" disabled>WhatsApp coming soon</button>}
           </div>
           <MapBlock />

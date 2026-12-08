@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { findOffer, formatINR, quote } from "../../utils/pricing.js";
-import { STARTING_RENT, offerTerms } from "../../data/content.js";
+import { STARTING_RENT, offerTerms, rateCard } from "../../data/content.js";
 
 export function Breakdown({ q }) {
   const rows = [["Monthly rent", formatINR(q.monthlyRent)], ["Duration", `${q.months} month${q.months > 1 ? "s" : ""}`], ["Regular accommodation amount", formatINR(q.regular)],
@@ -56,5 +56,58 @@ export function PricingCalculator({ catalog }) {
       </div>
       <Breakdown q={q} />
     </div>
+  );
+}
+
+export function RateCard() {
+  const { rows, single, charges, offer } = rateCard;
+  return (
+    <section className="mt-16" aria-labelledby="rate-card">
+      <div data-reveal="up" className="max-w-2xl">
+        <h2 id="rate-card" className="text-3xl md:text-4xl">Tentative rate card</h2>
+        <span aria-hidden="true" className="rule mt-3 block" />
+        <p className="mt-3 opacity-80">Rent is per person per month and depends on the sharing option in the flat. Rates are tentative and may change before final confirmation.</p>
+      </div>
+      <div data-reveal="up" className="mt-8 overflow-x-auto rounded-2xl shadow-lg ring-1 ring-navy/10">
+        <table className="w-full text-left">
+          <caption className="sr-only">Tentative monthly rates by room sharing, with and without food</caption>
+          <thead className="bg-navy text-white">
+            <tr>
+              <th scope="col" className="p-2.5 font-serif text-sm sm:p-4 sm:text-lg">Room sharing <span className="block text-xs font-sans opacity-75">Per flat</span></th>
+              <th scope="col" className="p-2.5 font-serif text-sm sm:p-4 sm:text-lg">Without food <span className="block text-[10px] font-sans leading-tight opacity-75 sm:text-xs">Per person, per month</span></th>
+              <th scope="col" className="bg-orange p-2.5 font-serif text-sm text-navy sm:p-4 sm:text-lg">With food <span className="block text-[10px] font-sans leading-tight opacity-80 sm:text-xs">Per person, per month</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.label} className="border-b border-navy/10 odd:bg-white even:bg-mist">
+                <th scope="row" className="p-2.5 font-serif text-sm sm:p-4 sm:text-lg">{r.label}</th>
+                <td className="p-2.5 text-base font-semibold sm:p-4 sm:text-xl">{formatINR(r.withoutFood)}</td>
+                <td className="bg-orange/10 p-2.5 text-base font-semibold sm:p-4 sm:text-xl">{formatINR(r.withFood)}</td>
+              </tr>
+            ))}
+            <tr className="bg-orange/15">
+              <th scope="row" className="p-2.5 font-serif text-sm sm:p-4 sm:text-lg">{single.label} <span className="block text-xs font-sans opacity-75">{single.note}</span></th>
+              <td className="p-2.5 text-base font-semibold sm:p-4 sm:text-xl">{formatINR(single.withoutFood)}</td>
+              <td className="p-2.5 text-base font-semibold sm:p-4 sm:text-xl">{formatINR(single.withFood)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 data-reveal="up" className="mt-10 text-2xl">Additional charges</h3>
+      <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {charges.map(([title, when, amount, note], i) => (
+          <li key={title} data-reveal="up" style={{ "--d": `${i * 100}ms` }} className="card p-5 text-ink">
+            <p className="font-serif text-lg">{title}</p>
+            {when && <p className="text-sm opacity-70">{when}</p>}
+            <p className="mt-3 text-xl font-semibold text-navy">{amount}</p>
+            {note && <p className="text-sm opacity-70">{note}</p>}
+          </li>
+        ))}
+      </ul>
+      <Link to="/booking" data-reveal="up" className="offer-badge mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-orange px-6 py-4 font-serif text-xl text-navy">
+        <span>{offer}</span><span className="text-base font-sans font-semibold underline">Book your stay</span>
+      </Link>
+    </section>
   );
 }

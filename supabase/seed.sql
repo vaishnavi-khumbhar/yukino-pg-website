@@ -1,5 +1,5 @@
 -- Facts from the brief only. No prices, flats-to-sharing mapping or bed inventory: add those from real records.
-insert into properties (slug, name) values ('yukino-hinjawadi', 'YUKINO Hinjawadi Phase 1');
+insert into properties (slug, name) values ('yukino-hinjawadi', 'YUKINO Hinjawadi');
 insert into room_types (property_id, slug, name, occupancy, sort, description)
 select p.id, v.* from properties p, (values
  ('single','Single Sharing',1,1,'Enjoy greater privacy and personal space with our single-sharing accommodation in Hinjawadi. Ideal for students and working professionals who prefer a peaceful and independent living experience.'),

@@ -7,7 +7,7 @@ import { isDemo } from "../../config/site.js";
 export function Rent({ room }) {
   return room.monthlyRent
     ? <p><span className="font-serif text-2xl">{formatINR(room.monthlyRent)}</span> <span className="text-sm">/ month</span></p>
-    : <p className="text-sm font-medium">Price on request <span className="block font-normal opacity-70">YUKINO stays start at {formatINR(STARTING_RENT)} / month</span></p>;
+    : <p className="text-sm font-medium">AC rooms from <span className="font-serif text-2xl text-orange">{formatINR(STARTING_RENT)}</span> / month<span className="block font-normal opacity-70">Final price depends on the sharing option</span></p>;
 }
 
 export function availabilityText(room) {
@@ -20,7 +20,7 @@ export default function RoomCard({ room }) {
     <article className="card lift group flex h-full flex-col overflow-hidden">
       <div className="overflow-hidden"><Photo src={room.images[0]} name={`room-${room.slug}`} label={`${room.name} room`} className="aspect-[4/3] w-full" imgClass="origin-top scale-[1.2] transition duration-500 group-hover:scale-[1.28]" /></div>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-2xl">{room.name}</h3>
+        <h3 className="text-2xl">{room.name}{room.bedsLabel && <span className="ml-2 align-middle rounded-full bg-orange/15 px-2.5 py-0.5 font-sans text-xs font-medium">{room.bedsLabel}</span>}</h3>
         <p className="mt-1 text-sm opacity-70">Sharing option available in every flat. Availability: {availabilityText(room).toLowerCase()}</p>
         <p className="mt-3 line-clamp-3 text-sm leading-relaxed">{room.description}</p>
         <p className="mt-3 text-xs opacity-70">{room.amenities.slice(0, 4).join(", ")} and more</p>

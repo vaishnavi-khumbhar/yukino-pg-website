@@ -1,12 +1,27 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { BedDouble, Sofa } from "lucide-react";
+import { moreIcons } from "../components/ui/amenityIcons.js";
+import { STARTING_RENT, roomFeatures, roomPromises } from "../data/content.js";
+import { formatINR } from "../utils/pricing.js";
 import { PageHeader, Photo, CTASection } from "../components/ui/index.jsx";
 import { Rent, RoomGrid, availabilityText } from "../components/rooms/RoomCard.jsx";
 import { useCatalog } from "../hooks/useCatalog.js";
 import { usePageMeta } from "../hooks/usePageMeta.js";
 
 const layout = [[Sofa, "1 hall", "To sit and relax, apart from the bedrooms."], [BedDouble, "2 bedrooms", "Every flat has two bedrooms."], [BedDouble, "2 beds in each bedroom", "Each bedroom has only 2 beds."]];
+
+function RoomFeatures() {
+  return (
+    <section className="mt-12" aria-labelledby="room-features">
+      <div data-reveal="up" className="max-w-2xl"><h2 id="room-features" className="text-3xl md:text-4xl">Room features</h2><span aria-hidden="true" className="rule mt-3 block" /></div>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {roomFeatures.map(([key, text], i) => { const Icon = moreIcons[key]; return <li key={key} data-reveal="up" style={{ "--d": `${i * 90}ms` }} className="card lift flex items-center gap-3 p-4"><span className="icon-box shrink-0"><Icon aria-hidden="true" /></span><span className="text-sm font-medium">{text}</span></li>; })}
+      </ul>
+      <ul className="mt-5 flex flex-wrap gap-3">{roomPromises.map((p) => <li key={p} data-reveal="zoom" className="chip !bg-mist !text-navy">{p}</li>)}</ul>
+    </section>
+  );
+}
 
 function FlatLayout() {
   return (
@@ -25,9 +40,9 @@ function FlatLayout() {
 }
 
 export function Rooms() {
-  usePageMeta("Comfortable PG Rooms in Hinjawadi, Pune", "Single, double, triple and four sharing PG rooms in Hinjawadi Phase 1. Starting from ₹12,000/month.");
+  usePageMeta("Comfortable PG Rooms in Hinjawadi, Pune", `AC PG rooms in Hinjawadi, Pune near Wipro Circle. AC rooms from ${formatINR(STARTING_RENT)}/month.`);
   const catalog = useCatalog();
-  return <><PageHeader title="Comfortable PG rooms in Hinjawadi, Pune">Starting from ₹12,000 a month. Fully furnished, for male and female residents.</PageHeader><div className="wrap section"><RoomGrid catalog={catalog} /><FlatLayout /></div><CTASection /></>;
+  return <><PageHeader title="Comfortable PG rooms in Hinjawadi, Pune">AC rooms from {formatINR(STARTING_RENT)} a month. Fully furnished, for male and female residents.</PageHeader><div className="wrap section"><RoomGrid catalog={catalog} /><FlatLayout /><RoomFeatures /></div><CTASection /></>;
 }
 
 function RoomGallery({ room }) {

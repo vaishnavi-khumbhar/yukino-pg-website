@@ -4,17 +4,17 @@ import { CTASection, FAQAccordion, Photo, SectionHeading } from "../components/u
 import BookingSearch from "../components/booking/BookingSearch.jsx";
 import { RoomGrid } from "../components/rooms/RoomCard.jsx";
 import { OfferCard, OfferTerms } from "../components/offers/index.jsx";
-import { AmenityGrid, GalleryGrid, MealList, WaterPoints, NearbyList } from "../components/home/Blocks.jsx";
+import { Advantage, AmenityGrid, GalleryGrid, MealList, WaterPoints, NearbyList } from "../components/home/Blocks.jsx";
 import { useCatalog } from "../hooks/useCatalog.js";
 import { usePageMeta } from "../hooks/usePageMeta.js";
 import { STARTING_RENT, about, amenities, faqs, featuredAmenities, values } from "../data/content.js";
 import { formatINR } from "../utils/pricing.js";
 
-const why = ["36 fully furnished flats", "144 beds", "Male and female accommodation", "Food available", "AC rooms", "High-speed Wi-Fi", "Housekeeping", "24/7 CCTV surveillance", "Power backup", "Parking", "Owned property"];
+const why = [`AC rooms from ${formatINR(STARTING_RENT)} a month`, "36 fully furnished flats", "144 beds", "Male and female accommodation", "Freshly prepared meals", "High-speed Wi-Fi", "Housekeeping", "24/7 CCTV surveillance", "Power backup", "Parking", "Owned property"];
 const More = ({ to, children }) => <Link to={to} className="btn btn-line mt-8">{children}</Link>;
 
 export default function Home() {
-  usePageMeta("Premium PG and Co-Living in Hinjawadi Phase 1, Pune", "Fully furnished PG and co-living in Hinjawadi Phase 1 for students and working professionals. Starting ₹12,000/month.");
+  usePageMeta("Premium PG and Co-Living in Hinjawadi, Pune", `AC rooms from ${formatINR(STARTING_RENT)}/month. Fully furnished PG and co-living near Wipro Circle, Hinjawadi for students and working professionals.`);
   const catalog = useCatalog();
   return (
     <>
@@ -38,7 +38,7 @@ export default function Home() {
       </div></section>
 
       <section className="section"><div className="wrap grid gap-10 lg:grid-cols-2">
-        <div><SectionHeading title="Delicious food, just like ghar ka khana.">Missing home-cooked meals? YUKINO provides convenient food facilities to help residents enjoy everyday living.</SectionHeading><MealList /><More to="/food">See food and dining</More></div>
+        <div><SectionHeading title="Delicious food, just like ghar ka khana.">Freshly prepared breakfast, lunch and dinner. Hygienic food and daily nutrition, because your comfort and well-being matter to us.</SectionHeading><MealList /><More to="/food">See food and dining</More></div>
         <div className="grid grid-cols-2 gap-4"><div data-reveal="left"><Photo name="food" label="meals" className="aspect-[4/5] rounded-2xl shadow-xl" /></div><div data-reveal="right"><Photo name="dining" label="dining area" className="aspect-[4/5] rounded-2xl shadow-xl" /></div></div>
       </div></section>
 
@@ -57,8 +57,10 @@ export default function Home() {
 
       <section className="section bg-mist"><div className="wrap"><SectionHeading title="Take a look around" /><GalleryGrid limit={7} /><More to="/gallery">Open the gallery</More></div></section>
 
+      <section className="section bg-navy text-white"><div className="wrap"><Advantage dark /></div></section>
+
       <section className="section"><div className="wrap grid gap-10 lg:grid-cols-2">
-        <div><SectionHeading title="Connected to everything that matters.">Hinjawadi Phase 1, Pune.</SectionHeading><More to="/location">View location</More></div>
+        <div><SectionHeading title="Connected to everything that matters.">Near Wipro Circle, Bodake Wadi, Maan, Hinjawadi, Pune.</SectionHeading><More to="/location">View location</More></div>
         <NearbyList />
       </div></section>
 

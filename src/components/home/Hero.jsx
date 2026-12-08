@@ -34,13 +34,17 @@ export function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/70 to-transparent" />
       </div>
       <div className="wrap relative pt-10 pb-8 lg:pt-8 lg:pb-24">
-        <p className="rise eyebrow" style={{ "--d": "100ms" }}>Premium co-living in Hinjawadi</p>
+        <p className="rise eyebrow" style={{ "--d": "100ms" }}>Premium living. Perfectly managed.</p>
         <h1 className="mt-4 text-[2.7rem] leading-[1.05] sm:text-6xl">
-          <span className="line"><span style={{ "--d": "220ms" }}>Feel at Home,</span></span>
-          <span className="line"><span style={{ "--d": "400ms" }} className="gold">Away from Home.</span></span>
+          <span className="line"><span style={{ "--d": "220ms" }}>Your Space, Your Style,</span></span>
+          <span className="line"><span style={{ "--d": "400ms" }} className="gold">Your Second Home.</span></span>
         </h1>
-        <p className="rise mt-4 max-w-lg leading-relaxed text-white/85" style={{ "--d": "620ms" }}>Comfortable, fully furnished PG accommodation in Pune designed for students and working professionals. Bring your bags and your dreams; your room is ready for both.</p>
-        <p className="rise mt-4" style={{ "--d": "740ms" }}>Starting from <span className="font-serif text-3xl text-orange">{formatINR(STARTING_RENT)}</span> a month</p>
+        <p className="rise mt-4 max-w-lg leading-relaxed text-white/85" style={{ "--d": "620ms" }}>Live your way and feel at home. Fully furnished PG and co-living near Wipro Circle, Hinjawadi, for students and working professionals.</p>
+        <Link to="/booking" className="offer-badge rise mt-5 inline-flex flex-wrap items-baseline gap-x-3 rounded-2xl border border-orange/70 bg-white/10 px-5 py-3 backdrop-blur" style={{ "--d": "740ms" }} aria-label={`AC rooms from ${formatINR(STARTING_RENT)} a month. Check availability.`}>
+          <span className="text-sm sm:text-base">AC rooms from</span>
+          <span className="font-serif text-4xl text-orange sm:text-5xl">{formatINR(STARTING_RENT)}</span>
+          <span className="text-sm sm:text-base">/ month</span>
+        </Link>
         <div className="rise mt-4 flex flex-wrap gap-3" style={{ "--d": "860ms" }}>
           <Link to="/rooms" className="btn btn-primary">Explore rooms <ArrowRight size={18} aria-hidden="true" className="arrow" /></Link>
           <Link to="/booking" className="btn btn-glass">Book your stay <ArrowRight size={18} aria-hidden="true" className="arrow" /></Link>
@@ -65,7 +69,7 @@ export function HeroSection() {
 
 
 export function Marquee() {
-  const items = amenities.map(([key, title]) => [amenityIcons[key], title]);
+  const items = [[amenityIcons.ac, `AC rooms from ${formatINR(STARTING_RENT)} / month`], ...amenities.map(([key, title]) => [amenityIcons[key], title])];
   const row = (list, cls) => (
     <div className={`ribbon ${cls}`}>
       <div className="marquee flex w-max" aria-hidden="true">

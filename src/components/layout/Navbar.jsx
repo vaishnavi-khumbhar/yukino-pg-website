@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import logo from "../../assets/logo.png";
-import { site } from "../../config/site.js";
+import { site, showPhone } from "../../config/site.js";
 import { whatsappLink } from "../../utils/whatsapp.js";
 
 const links = [["/", "Home"], ["/about", "About"], ["/rooms", "Rooms"], ["/amenities", "Amenities"], ["/water-treatment", "Pure Water"], ["/food", "Food"], ["/offers", "Offers"], ["/gallery", "Gallery"], ["/location", "Location"]];
@@ -17,9 +17,9 @@ function TopBar() {
     <div className="no-print bg-gradient-to-r from-navy via-[#14406b] to-navy text-xs text-white sm:text-sm">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-2">
         <ul className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-1">
-          <li className="hidden items-center gap-2 sm:flex"><Phone size={15} aria-hidden="true" className="text-orange" />{site.phone ? <a href={`tel:${site.phone}`}>{site.phone}</a> : "Phone coming soon"}</li>
+          <li className="hidden items-center gap-2 sm:flex"><Phone size={15} aria-hidden="true" className="text-orange" />{site.phone ? <><a href={`tel:${site.phone}`}>{showPhone(site.phone)}</a>{site.phone2 && <><span aria-hidden="true">|</span><a href={`tel:${site.phone2}`}>{showPhone(site.phone2)}</a></>}</> : "Phone coming soon"}</li>
           <li className="hidden items-center gap-2 lg:flex"><Mail size={15} aria-hidden="true" className="text-orange" />{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : "Email coming soon"}</li>
-          <li className="flex items-center gap-2"><MapPin size={15} aria-hidden="true" className="text-orange" />Hinjawadi Phase 1, Pune</li>
+          <li className="flex items-center gap-2"><MapPin size={15} aria-hidden="true" className="text-orange" />Near Wipro Circle, Hinjawadi, Pune</li>
         </ul>
         {wa ? <a href={wa} target="_blank" rel="noreferrer" className={pill}>{inner}</a> : <Link to="/contact" className={pill}>{inner}</Link>}
       </div>

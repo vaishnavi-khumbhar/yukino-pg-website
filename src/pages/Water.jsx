@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { ClipboardCheck, Droplets, FlaskConical, GlassWater, Settings2, ShieldCheck, Waves } from "lucide-react";
+import { ClipboardCheck, Droplets, FlaskConical, Flower2, GlassWater, Settings2, ShieldCheck, ShowerHead, Waves } from "lucide-react";
+import { hairSkin } from "../data/content.js";
 import { CTASection, Photo } from "../components/ui/index.jsx";
 import { usePageMeta } from "../hooks/usePageMeta.js";
 
@@ -86,6 +87,25 @@ function Highlights() {
   );
 }
 
+function HairSkin() {
+  return (
+    <section className="bg-mist" aria-labelledby="hair-skin">
+      <div className="wrap section grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+        <div>
+          <div data-reveal="up" className="max-w-xl"><h2 id="hair-skin" className="text-3xl leading-tight md:text-5xl">Treated water for hair and skin care</h2><span aria-hidden="true" className="rule mt-4 block" /><p className="mt-4 leading-relaxed opacity-80">Water from our water treatment plant, with 24x7 hot water for your everyday routine.</p></div>
+          <ul className="mt-8 space-y-3">
+            {hairSkin.map(([t], i) => <li key={t} data-reveal="left" style={{ "--d": `${i * 110}ms` }} className="card lift flex items-center gap-4 p-4"><span className="icon-box shrink-0">{[<Droplets key="a" />, <Flower2 key="b" />, <ShieldCheck key="c" />][i]}</span><span className="font-medium">{t}</span></li>)}
+          </ul>
+        </div>
+        <div data-reveal="zoom" className="relative mx-auto grid size-64 place-items-center rounded-full bg-gradient-to-b from-[#0d3558] to-[#11507d] text-center text-white shadow-2xl sm:size-72">
+          <span className="ripple" aria-hidden="true" /><span className="ripple" aria-hidden="true" style={{ "--d": "1.8s" }} />
+          <div className="relative"><ShowerHead className="mx-auto size-14 text-[#9fe0ff]" strokeWidth={1.5} aria-hidden="true" /><p className="mt-3 font-serif text-5xl">24x7</p><p className="text-lg">Hot water</p></div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Ribbon() {
   const items = highlights.map((h) => h[1]);
   return (
@@ -133,11 +153,12 @@ function Showcase() {
 }
 
 export function Water() {
-  usePageMeta("Advanced water treatment at YUKINO", "Water treatment and purified water supply at YUKINO, Hinjawadi Phase 1, Pune. Care begins with clean water.");
+  usePageMeta("Advanced water treatment at YUKINO", "Water treatment and purified water supply at YUKINO, Hinjawadi, Pune. Care begins with clean water.");
   return (
     <>
       <WaterHero />
       <Highlights />
+      <HairSkin />
       <Ribbon />
       <Showcase />
       <CTASection />
