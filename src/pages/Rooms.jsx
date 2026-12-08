@@ -7,6 +7,7 @@ import { formatINR } from "../utils/pricing.js";
 import { PageHeader, Photo, CTASection } from "../components/ui/index.jsx";
 import { Rent, RateSummary, availabilityText } from "../components/rooms/RoomCard.jsx";
 import { RateCard } from "../components/offers/index.jsx";
+import VirtualTour from "../components/rooms/VirtualTour.jsx";
 import { useCatalog } from "../hooks/useCatalog.js";
 import { usePageMeta } from "../hooks/usePageMeta.js";
 
@@ -51,7 +52,7 @@ function AcBanner() {
 
 export function Rooms() {
   usePageMeta("Comfortable PG Rooms in Hinjawadi, Pune", `AC PG rooms in Hinjawadi, Pune near Wipro Circle. AC rooms from ${formatINR(STARTING_RENT)}/month, plus AC charges as per meter reading.`);
-  return <><PageHeader title="Comfortable PG rooms in Hinjawadi, Pune">AC rooms from {formatINR(STARTING_RENT)} a month, {AC_NOTE}. Fully furnished, for male and female residents.</PageHeader><div className="wrap section"><AcBanner /><RateCard showRooms hideHeading /><FlatLayout /><RoomFeatures /></div><CTASection /></>;
+  return <><PageHeader title="Comfortable PG rooms in Hinjawadi, Pune">AC rooms from {formatINR(STARTING_RENT)} a month, {AC_NOTE}. Fully furnished, for male and female residents.</PageHeader><div className="wrap section"><AcBanner /><RateCard showRooms hideHeading /><FlatLayout /><VirtualTour /><RoomFeatures /></div><CTASection /></>;
 }
 
 function RoomGallery({ room }) {

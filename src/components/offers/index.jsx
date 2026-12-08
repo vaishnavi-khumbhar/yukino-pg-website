@@ -1,7 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import { BedDouble, Layers, ShieldCheck, Users } from "lucide-react";
+import { BedDouble, Layers, ShieldCheck, Users, X, Move3d } from "lucide-react";
 import { Photo } from "../ui/index.jsx";
+import VirtualTour from "../rooms/VirtualTour.jsx";
+import { BASE } from "../../config/site.js";
 import { findOffer, foodOptions, formatINR, quote, rentFor, rentUnit } from "../../utils/pricing.js";
 import { STARTING_RENT, offerTerms, rateCard, roomPromises } from "../../data/content.js";
 
@@ -67,34 +70,102 @@ export function PricingCalculator({ catalog }) {
 
 /* One tile per row of the rate table, in the same order. Older photo names are used as a fallback. */
 const roomTiles = [
-  [["room-six-sharing", "room-four"], "6 Sharing", "Per flat"],
-  [["room-four-sharing", "room-triple"], "4 Sharing", "Per flat"],
-  [["room-two-sharing", "room-double"], "2 Sharing", "Per flat"],
-  [["room-single-person", "room-single"], "Single Person", "Whole flat"],
+  [["room-six-sharing", "room-four"], "6 Sharing", "Per flat", "six-sharing"],
+  [["room-four-sharing", "room-triple"], "4 Sharing", "Per flat", "four-sharing"],
+  [["room-two-sharing", "room-double"], "2 Sharing", "Per flat", "two-sharing"],
+  [["room-single-person", "room-single"], "Single Person", "Whole flat", "single-person"],
 ];
+
+/* Finds public/images/<name>.<ext> for the first name that exists. */
+const IMG_EXT = ["jpg", "jpeg", "png", "webp", "jfif", "avif"];
+function useRoomImage(names) {
+  const [url, setUrl] = useState(null);
+  useEffect(() => {
+    let dead = false;
+    const probe = (u) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = u; });
+    (async () => {
+      for (const n of names) for (const e of IMG_EXT) { const u = `${BASE}images/${n}.${e}`; if (await probe(u)) { if (!dead) setUrl(u); return; } }
+    })();
+    return () => { dead = true; };
+  }, [names.join("|")]); // eslint-disable-line react-hooks/exhaustive-deps
+  return url;
+}
+
+/* Click a room tile: the full picture opens in a pop-up. From there the 360° walk can be opened. */
+function ImagePopup({ tile, onClose, onTour }) {
+  const url = useRoomImage(tile.names);
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+  }, [onClose]);
+  return createPortal(
+    <div className="fixed inset-0 z-[90] grid place-items-center bg-black/80 p-3" role="dialog" aria-modal="true" aria-label={`${tile.title} layout`} onClick={onClose}>
+      <div className="relative max-h-full w-full max-w-5xl overflow-auto rounded-2xl bg-white p-3 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-serif text-xl text-navy">{tile.title} <span className="text-sm font-sans opacity-70">· {tile.note}</span></h3>
+          <div className="flex gap-2">
+            <button onClick={onTour} className="inline-flex items-center gap-2 rounded-lg bg-orange px-4 py-2 text-sm font-bold text-navy"><Move3d className="h-4 w-4" aria-hidden="true" />View 360° walk</button>
+            <button onClick={onClose} aria-label="Close" className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white"><X className="h-4 w-4" aria-hidden="true" />Close</button>
+          </div>
+        </div>
+        {url ? <img src={url} alt={`${tile.title} flat layout`} className="mx-auto max-h-[78vh] w-full rounded-xl object-contain" /> : <p className="grid h-64 place-items-center text-sm opacity-70">Picture coming soon</p>}
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+/* Full-screen 360° walk-through, opened by clicking a room tile. Esc or the close button closes it. */
+function TourModal({ slug, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+  }, [onClose]);
+  return createPortal(
+    <div className="fixed inset-0 z-[90] overflow-y-auto bg-white" role="dialog" aria-modal="true" aria-label="360° walk-through">
+      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-navy/10 bg-white/95 px-4 py-3 backdrop-blur">
+        <span className="inline-flex items-center gap-2 font-serif text-lg text-navy"><Move3d className="h-5 w-5 text-orange" aria-hidden="true" />YUKINO 360° walk</span>
+        <button onClick={onClose} className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white"><X className="h-4 w-4" aria-hidden="true" />Close</button>
+      </div>
+      <div className="wrap pb-10"><VirtualTour initialSlug={slug} modal /></div>
+    </div>,
+    document.body,
+  );
+}
 const promiseIcons = [BedDouble, Layers, Users, ShieldCheck];
 
 export function RateCard({ showRooms = false, hideHeading = false }) {
   const { rows, single, charges, offer } = rateCard;
+  const [tour, setTour] = useState(null);
+  const [pic, setPic] = useState(null);
   return (
     <section className={hideHeading ? "mt-8" : "mt-16"} aria-labelledby="rate-card">
       {showRooms && (
         <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {roomTiles.map(([names, title, note], i) => (
+          {roomTiles.map(([names, title, note, slug], i) => (
             <li key={title} data-reveal="up" style={{ "--d": `${i * 100}ms` }}>
-              <figure className="group">
-                <div className="overflow-hidden rounded-2xl shadow-lg">
+              <button type="button" onClick={() => setPic({ names, title, note, slug })} aria-label={`View ${title} layout`} className="group block w-full text-left">
+                <div className="relative overflow-hidden rounded-2xl shadow-lg">
                   <Photo name={names} label={`${title} room`} compact className="aspect-[4/3] w-full transition duration-700 group-hover:scale-105" />
+                  <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-navy/85 px-3 py-1 text-xs font-semibold text-white"><Move3d className="h-4 w-4 text-orange" aria-hidden="true" />Tap to enlarge</span>
                 </div>
-                <figcaption className="mt-3 text-center">
+                <div className="mt-3 text-center">
                   <span className="block font-serif text-xl">{title}</span>
                   <span className="text-sm opacity-70">{note}</span>
-                </figcaption>
-              </figure>
+                </div>
+              </button>
             </li>
           ))}
         </ul>
       )}
+      {pic && !tour && <ImagePopup tile={pic} onClose={() => setPic(null)} onTour={() => setTour(pic.slug)} />}
+      {tour && <TourModal slug={tour} onClose={() => { setTour(null); setPic(null); }} />}
       <div data-reveal="up" className={`max-w-2xl ${showRooms ? "mt-10" : ""}`}>
         {hideHeading ? <h2 id="rate-card" className="sr-only">Tentative rate card</h2> : <><h2 id="rate-card" className="text-3xl md:text-4xl">Tentative rate card</h2><span aria-hidden="true" className="rule mt-3 block" /></>}
         <p className="mt-3 opacity-80">Rent is per person per month and depends on the sharing option in the flat. Rates are tentative and may change before final confirmation.</p>

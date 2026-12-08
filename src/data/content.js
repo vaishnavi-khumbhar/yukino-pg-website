@@ -186,3 +186,27 @@ export const phNote = {
   steps: [["Local water", "High pH and hardness in the area"], ["YUKINO plant", "Treated on site"], ["Your routine", "Gentler on hair and skin, 24x7 hot water"]],
   short: "Hinjawadi water tends to have a high pH level. Our plant treats it for gentler hair and skin care.",
 };
+
+// 360° virtual tour. Photos go in public/images/360/ (equirectangular, 2:1, .jpg). Edit rooms count / hotspot yaw here.
+export const tourPlans = [
+  { slug: "six-sharing", label: "6 Sharing", rooms: 2, shown: "3 rooms", note: "Hall (2 beds) + 2 bedrooms" },
+  { slug: "four-sharing", label: "4 Sharing", rooms: 2, shown: "2 rooms", note: "Hall + 2 bedrooms (2 beds each)" },
+  { slug: "two-sharing", label: "2 Sharing", rooms: 1, shown: "1 room", note: "Hall + 1 bedroom (2 beds)" },
+  { slug: "single-person", label: "Single Person", rooms: 2, shown: "Whole flat", note: "Hall + 2 bedrooms, one person" },
+];
+export const tourInfo = {
+  living: { title: "Living room", groups: [["In every flat", ["1 hall to sit and relax", "Fridge", "Washing machine in each flat", "Glass-view balcony"]]] },
+  room: { title: "Bedroom", groups: [["Each bedroom", ["Only 2 beds per bedroom", "Spacious wardrobe", "Study / work desk with chair", "Fridge"]], ["AC", ["AC rooms from ₹4,499 a month", "+ AC charges as per meter reading"]]] },
+};
+export const tourAmenities = shared;
+// Outside View labels (photo: public/images/360/outside.jpg). Add real distances as km: 3 once the client confirms them; leave null to show the name only.
+export const tourOutside = [
+  { name: "Wipro Circle", km: null },
+  { name: "Hinjawadi IT parks", km: null },
+  { name: "Cafes and restaurants", km: null },
+  { name: "Shopping avenues", km: null },
+  { name: "Pune Metro", km: null },
+  { name: "Hospitals and medical stores", km: null },
+];
+// true while the tour uses normal (flat) photos; set to false when real 360° (2:1 equirectangular) photos are added.
+export const tourFlatPhotos = true;
