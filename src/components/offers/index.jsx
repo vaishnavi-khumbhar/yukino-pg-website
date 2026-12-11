@@ -68,12 +68,11 @@ export function PricingCalculator({ catalog }) {
   );
 }
 
-/* One tile per row of the rate table, in the same order. Older photo names are used as a fallback. */
+/* One tile per row of the rate table, in the same order. The floor plan (plan-*.jpg) is used first, then room photos as a fallback. */
 const roomTiles = [
-  [["room-six-sharing", "room-four"], "6 Sharing", "Per flat", "six-sharing"],
-  [["room-four-sharing", "room-triple"], "4 Sharing", "Per flat", "four-sharing"],
-  [["room-two-sharing", "room-double"], "2 Sharing", "Per flat", "two-sharing"],
-  [["room-single-person", "room-single"], "Single Person", "Whole flat", "single-person"],
+  [["plan-six-sharing", "room-six-sharing", "room-four"], "6 Sharing", "Per flat", "six-sharing"],
+  [["plan-four-sharing", "room-four-sharing", "room-triple"], "4 Sharing", "Per flat", "four-sharing"],
+  [["plan-two-sharing", "room-two-sharing", "room-double"], "2 Sharing", "Per flat", "two-sharing"],
 ];
 
 /* Finds public/images/<name>.<ext> for the first name that exists. */
@@ -147,7 +146,7 @@ export function RateCard({ showRooms = false, hideHeading = false }) {
   return (
     <section className={hideHeading ? "mt-8" : "mt-16"} aria-labelledby="rate-card">
       {showRooms && (
-        <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {roomTiles.map(([names, title, note, slug], i) => (
             <li key={title} data-reveal="up" style={{ "--d": `${i * 100}ms` }}>
               <button type="button" onClick={() => setPic({ names, title, note, slug })} aria-label={`View ${title} layout`} className="group block w-full text-left">
