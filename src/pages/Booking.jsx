@@ -3,13 +3,14 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
+import { Snowflake, Gauge } from "lucide-react";
 import { Breakdown, OfferTerms } from "../components/offers/index.jsx";
 import { useCatalog } from "../hooks/useCatalog.js";
 import { usePageMeta } from "../hooks/usePageMeta.js";
 import { findOffer, foodLabel, foodOptions, formatINR, quote, rentFor, rentUnit } from "../utils/pricing.js";
 import { customerSchema, today } from "../utils/validation.js";
 import { getAvailability, requestBooking } from "../services/api.js";
-import { STARTING_RENT, roomTypes } from "../data/content.js";
+import { AC_NOTE, STARTING_RENT, roomTypes } from "../data/content.js";
 import { isDemo } from "../config/site.js";
 
 const steps = ["Stay", "Price", "Your details", "Review"];
@@ -83,7 +84,13 @@ export function Booking() {
             <Field label="Check-in date"><input type="date" className="field" min={today()} value={stay.checkIn} onChange={(e) => set("checkIn", e.target.value)} /></Field>
             <Field label="Duration"><select className="field" value={stay.months} onChange={(e) => set("months", Number(e.target.value))}>{Object.entries(durations).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></Field>
           </div>
-          {room.rate && <p className="rounded-lg bg-orange/15 p-3 text-sm">{room.name}, {foodLabel(stay.food).toLowerCase()}: <strong>{formatINR(rentFor(room, stay.food))}</strong> {rentUnit(room)}, per month. Tentative rate.</p>}
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-navy to-[#0b2a3d] p-5 text-white shadow-lg">
+            <span aria-hidden="true" className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-orange/20" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange px-3 py-1 text-xs font-bold uppercase tracking-wide text-navy"><Snowflake className="h-3.5 w-3.5" aria-hidden="true" />AC rooms</span>
+            <p className="mt-3 text-sm text-white/80">Starting from</p>
+            <p className="flex flex-wrap items-baseline gap-x-2"><span className="font-serif text-4xl font-semibold text-orange">{formatINR(STARTING_RENT)}</span><span className="text-base font-semibold">per bed / month</span></p>
+            <p className="mt-3 flex items-start gap-2 border-t border-white/15 pt-3 text-xs text-white/85"><Gauge className="mt-0.5 h-4 w-4 shrink-0 text-orange" aria-hidden="true" />{AC_NOTE.replace(/^\+\s*/, "")} (extra)</p>
+          </div>
           <p role="status" className="rounded-lg bg-mist p-3 text-sm">
             {!stay.checkIn ? "Choose a check-in date." : !dateOk ? "Choose today or a later date." : isDemo ? "Live availability is not connected. You can try the booking steps, but no bed is checked or held."
               : beds.state === "loading" ? "Checking beds…" : beds.state === "error" ? "Could not check beds. Change a field to retry." : beds.count > 0 ? `${beds.count} beds free for these dates.` : "No beds free for these dates. Try another date or sharing type."}
