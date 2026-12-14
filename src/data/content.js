@@ -24,7 +24,6 @@ export const rateCard = {
   single: { slug: "single-person", label: "Single person", note: "per flat", withoutFood: 27500, withFood: 29500 },
   charges: [
     ["Maintenance", "Per person, per month", "₹250 / ₹350 / ₹500", "As per sharing"],
-    ["Documents and police verification", "One time", "₹1,850", ""],
     ["AC charges", "Extra, on top of room rent", "As per meter reading", ""],
     ["Food charges", "Per person, per month", "₹2,500", ""],
   ],

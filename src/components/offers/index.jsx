@@ -196,7 +196,7 @@ export function RateCard({ showRooms = false, hideHeading = false }) {
         </table>
       </div>
       <h3 data-reveal="up" className="mt-10 text-2xl">Additional charges</h3>
-      <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {charges.map(([title, when, amount, note], i) => (
           <li key={title} data-reveal="up" style={{ "--d": `${i * 100}ms` }} className="card p-5 text-ink">
             <p className="font-serif text-lg">{title}</p>
