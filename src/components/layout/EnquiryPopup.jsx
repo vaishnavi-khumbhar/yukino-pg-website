@@ -50,8 +50,8 @@ export default function EnquiryPopup() {
 
   const send = handleSubmit(async (v) => {
     try {
-      const { demo } = await submitEnquiry(v);
-      setStatus(demo ? "Demo mode: your details were checked but not sent." : "Enquiry sent. We will contact you.");
+      const { demo, whatsapp } = await submitEnquiry(v);
+      setStatus(demo ? "Demo mode: your details were checked but not sent." : whatsapp ? "WhatsApp has opened with your details. Please press Send there so our team receives your enquiry." : "Enquiry sent. We will contact you.");
     } catch (e) { setStatus(`Not sent: ${e.message}. Try again.`); }
   });
   const input = "field !mt-2 text-sm font-normal tracking-normal normal-case";

@@ -143,8 +143,8 @@ export function Contact() {
   });
   const send = handleSubmit(async (v) => {
     try {
-      const { demo } = await submitEnquiry(v);
-      setStatus(demo ? "Demo mode: your enquiry was checked but not sent. Connect Supabase to receive enquiries." : "Enquiry sent. We will contact you.");
+      const { demo, whatsapp } = await submitEnquiry(v);
+      setStatus(demo ? "Demo mode: your enquiry was checked but not sent." : whatsapp ? "WhatsApp has opened with your details. Please press Send there so our team receives your enquiry." : "Enquiry sent. We will contact you.");
     } catch (e) { setStatus(`Not sent: ${e.message}. Try again.`); }
   });
   const wa = whatsappLink();
