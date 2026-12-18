@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { MapPin, Phone, Mail, Globe } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import logo from "../../assets/logo.png";
-import { site, isDemo, showPhone } from "../../config/site.js";
+import { site, showPhone } from "../../config/site.js";
 import { whatsappLink } from "../../utils/whatsapp.js";
 
 const columns = [
@@ -10,6 +10,12 @@ const columns = [
   ["YUKINO", [["/about", "About"], ["/gallery", "Gallery"], ["/location", "Location"], ["/faq", "FAQ"], ["/contact", "Contact"]]],
   ["Policies", [["/terms", "Terms and conditions"], ["/privacy", "Privacy policy"], ["/cancellation", "Cancellation and refunds"]]],
 ];
+
+// Uses images/location-qr.png; if the file was saved as .jpeg or .jpg it tries those next.
+const qrFallback = (e) => {
+  const img = e.currentTarget, exts = ["jpeg", "jpg"], i = Number(img.dataset.try || 0);
+  if (i < exts.length) { img.dataset.try = i + 1; img.src = `${import.meta.env.BASE_URL}images/location-qr.${exts[i]}`; } else img.style.display = "none";
+};
 
 const row = "mt-3 flex items-start justify-center gap-3 text-base leading-relaxed md:justify-start";
 const ico = "mt-0.5 h-6 w-6 shrink-0 text-orange";
@@ -32,10 +38,15 @@ export default function Footer() {
           <nav key={title} aria-label={title}>
             <h2 className="text-xl font-semibold">{title}</h2>
             <ul className="mt-4 space-y-3 text-base text-white/85">{links.map(([to, l]) => <li key={to}><Link className="hover:text-orange" to={to}>{l}</Link></li>)}</ul>
+            {title === "Policies" && (
+              <div className="mt-8">
+                <h2 className="text-xl font-semibold">Scan for location</h2>
+                <img src={`${import.meta.env.BASE_URL}images/location-qr.png`} alt="QR code. Scan to open the YUKINO location." loading="lazy" onError={qrFallback} className="mx-auto mt-4 w-36 rounded-xl md:mx-0" />
+              </div>
+            )}
           </nav>
         ))}
       </div>
-      {isDemo && <p className="wrap mt-10 text-center text-sm text-white/60 md:text-left">Demo mode: forms are not sent and live availability is off.</p>}
       <div className="wrap mt-6 flex flex-col gap-2 border-t border-white/15 pt-5 text-center text-sm text-white/80 md:flex-row md:justify-between md:text-left">
         <p>© 2026 YUKINO. All rights reserved.</p>
         <p>Designed &amp; Developed By <a className="font-semibold text-orange underline-offset-4 hover:underline" href="https://www.advertisingandbrandingmarketing.com/" target="_blank" rel="noopener">Advertising Branding &amp; Marketing</a></p>

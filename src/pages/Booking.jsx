@@ -58,14 +58,17 @@ export function Booking() {
 
   // One page: stay + details + price. The button opens WhatsApp with every detail filled in.
   const send = form.handleSubmit(async (customer) => {
-    if (!canSend) return;
+    if (!canSend) {
+      const why = !stay.checkIn ? "Please choose your check-in date above." : !dateOk ? "Please choose today or a later date." : "No beds free for these dates. Try another date or sharing type.";
+      return setSendState({ busy: false, error: why });
+    }
     setSendState({ busy: true, error: null });
     try {
       const result = await requestBooking({ ...stay, ...customer });
       const record = { ...result, ...stay, ...customer, roomName: room.name, quote: q, estimate: rentFor(room, stay.food) == null };
       sessionStorage.setItem(KEY, JSON.stringify(record));
       navigate("/booking/confirmation");
-    } catch (e) { setSendState({ busy: false, error: e.message }); }
+    } catch (e) { setSendState({ busy: false, error: `Not sent: ${e.message}` }); }
   });
 
   const rentLabel = `Monthly rent (${room.rate ? `${rentUnit(room)}, ` : ""}${stay.food === "with" ? "with food" : "without food"})`;
@@ -115,9 +118,8 @@ export function Booking() {
           {errors.accept && <p role="alert" className="text-sm text-red-700">{errors.accept.message}</p>}
         </section>
 
-        <p className="text-sm">Online payment is not switched on yet. Your details open in WhatsApp, press Send there. Nothing is charged and no bed is confirmed until YUKINO replies.</p>
-        {sendState.error && <p role="alert" className="text-sm text-red-700">Not sent: {sendState.error}</p>}
-        <button className="btn btn-whatsapp w-full sm:w-auto" disabled={!canSend || sendState.busy}><FaWhatsapp size={20} aria-hidden="true" />{sendState.busy ? "Opening WhatsApp…" : "Send details on WhatsApp"}</button>
+        {sendState.error && <p role="alert" className="text-sm font-medium text-red-700">{sendState.error}</p>}
+        <button className="btn btn-whatsapp w-full sm:w-auto" disabled={sendState.busy}><FaWhatsapp size={20} aria-hidden="true" />{sendState.busy ? "Opening WhatsApp…" : "Send details "}</button>
       </motion.form>
     </div>
   );

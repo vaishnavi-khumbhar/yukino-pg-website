@@ -100,6 +100,12 @@ export function Gallery() {
   );
 }
 
+// Uses images/location-qr.png; if the file was saved as .jpeg or .jpg it tries those next.
+const qrFallback = (e) => {
+  const img = e.currentTarget, exts = ["jpeg", "jpg"], i = Number(img.dataset.try || 0);
+  if (i < exts.length) { img.dataset.try = i + 1; img.src = `${import.meta.env.BASE_URL}images/location-qr.${exts[i]}`; } else img.style.display = "none";
+};
+
 const mapsSearch = () => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address || "YUKINO, Near Wipro Circle, Bodake Wadi, Maan, Hinjawadi, Pune")}`;
 
 function InfoRow({ icon: Icon, children }) {
@@ -120,6 +126,10 @@ const MapBlock = () => {
         {wa && <InfoRow icon={FaWhatsapp}><b className="block text-lg">WhatsApp</b><a href={wa} target="_blank" rel="noreferrer">Chat with us</a></InfoRow>}
       </ul>
       <a className="btn btn-primary mt-6" href={mapsSearch()} target="_blank" rel="noreferrer"><Navigation className="mr-2 h-5 w-5" aria-hidden="true" />Open in Google Maps</a>
+      <div className="mt-6 flex items-center gap-5 border-t border-white/15 pt-6">
+        <img src={`${import.meta.env.BASE_URL}images/location-qr.png`} alt="QR code. Scan to open the YUKINO location." loading="lazy" onError={qrFallback} className="w-36 shrink-0 rounded-xl sm:w-44" />
+        <p className="text-sm leading-relaxed text-white/85">Scan this QR code with your phone camera to open our location.</p>
+      </div>
     </div>
   );
 };
